@@ -570,9 +570,9 @@ function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').re
 function icsDT(f,t){const [h,m,s]=t.split(':');return f.replace(/-/g,'')+'T'+h.padStart(2,'0')+m+(s||'00')}
 function icsEvent(r){const S=SECTIONS[r.sec],sub=SUBJECTS[S.subject];
   return ['BEGIN:VEVENT',`UID:ev3-${r.sec}-${r.n}@presentaciones`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
-  `DTSTART:${icsDT(r.fecha,r.inicio)}`,`DTEND:${icsDT(r.fecha,r.fin)}`,
+  `DTSTART:${icsDT(r.fecha,r.inicio)}`,`DTEND:${icsDT(r.fecha,r.fin)}`,...(teamsUrl(r)?[`LOCATION:${icsEsc('Microsoft Teams')}`,`URL:${teamsUrl(r)}`]:[]),
   `SUMMARY:${icsEsc(`Presentación EV3 · ${S.name} · ${r.grupo}`)}`,
-  `DESCRIPTION:${icsEsc(`${sub.code} ${sub.name}\n${secLabel(r.sec)} · ${r.clase}\nGrupo N.º ${r.n}: ${r.grupo}\nBloque: ${r.inicio} – ${r.fin} (${r.dur})\nPresentación al cliente: ${PRESENT_MIN} minutos.\nLlega con anticipación: el horario es oficial.`)}`,
+  `DESCRIPTION:${icsEsc(`${sub.code} ${sub.name}\n${secLabel(r.sec)} · ${r.clase}\nGrupo N.º ${r.n}: ${r.grupo}\nBloque: ${r.inicio} – ${r.fin} (${r.dur})\nPresentación al cliente: ${PRESENT_MIN} minutos.\nLlega con anticipación: el horario es oficial.${teamsUrl(r)?`\nTeams: ${teamsUrl(r)}`:''}`)}`,
   'BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:Presentación EV3 en 1 hora','END:VALARM',
   'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana presentas EV3','END:VALARM','END:VEVENT'].join('\r\n')}
 function icsFile(rows){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Presentaciones EV3//ES','CALSCALE:GREGORIAN','X-WR-TIMEZONE:America/Santiago',...rows.map(icsEvent),'END:VCALENDAR'].join('\r\n')}
@@ -581,6 +581,10 @@ function csvFile(rows){const h=['N.º','Grupo','Clase','Día','Fecha','Inicio','
   return '\ufeff'+[h,...rows.map(r=>{const S=SECTIONS[r.sec];return [r.n,r.grupo,r.clase,r.dia,r.fecha,r.inicio,r.fin,r.dur,r.sec==='FS'?'Full Stack':r.sec,SUBJECTS[S.subject].code+' '+SUBJECTS[S.subject].name,S.name]})].map(l=>l.map(q).join(';')).join('\r\n')}
 function dlICS(sec,n){const rows=allRows().filter(r=>(!sec||r.sec===sec)&&(n==null||r.n===n));download(n!=null?`presentacion-${sec}-grupo-${n}.ics`:`horario-${sec||'todas'}.ics`,icsFile(rows),'text/calendar;charset=utf-8')}
 function dlCSV(sec){const rows=allRows().filter(r=>!sec||r.sec===sec);download(`horario-${sec||'todas-las-secciones'}.csv`,csvFile(rows),'text/csv;charset=utf-8')}
+/* Enlaces Teams por sección y clase. La reunión de Teams puede abrir unos minutos antes/después (Teams agenda en bloques de 30 min): el horario oficial es el del PDF. */
+const TEAMS={'03D|Clase 1':'https://teams.microsoft.com/meet/2645602028518999?p=zmislchaGqezsxqXfW','01D|Clase 1':'https://teams.microsoft.com/meet/2414358689957987?p=JtJe0KGYKmUQVZHPH4','02D|Clase 1':'https://teams.microsoft.com/meet/2656270296903905?p=oJfIlbE282cRfcGmJO','01D|Clase 2':'https://teams.microsoft.com/meet/2579058095034212?p=MrGXkj6yuWNde9vkW5','04V|Clase 1':'https://teams.microsoft.com/meet/2787263042910169?p=GqtJSpKBKVBBjm3GQY','FS|Clase 1':'https://teams.microsoft.com/meet/2776992892318424?p=NRgSNc0fiPUztBBpC2','04V|Clase 2':'https://teams.microsoft.com/meet/2506370663746098?p=ubBjPR6ufLuvtbJKLd','02D|Clase 2':'https://teams.microsoft.com/meet/2598371291344725?p=9q7ld05iw0GaZqLRuh','03D|Clase 2':'https://teams.microsoft.com/meet/2301030091343268?p=dKTnUUgdcSIOG9A8bx','FS|Clase 2':'https://teams.microsoft.com/meet/2356208170679728?p=FD76gg1XCKuATpFYYo'};
+function teamsUrl(r){return TEAMS[r.sec+'|'+r.clase]||''}
+function teamsBtn(r,cls){const u=teamsUrl(r);return u?`<a class="btn sm ${cls||''}" href="${u}" target="_blank" rel="noopener" title="Unirse a la reunión de Teams">🎥 Teams</a>`:''}
 const PDFS={'01D':'horarios/horario-01D-OftApp.pdf','02D':'horarios/horario-02D-AquaCheck.pdf','03D':'horarios/horario-03D-Lince.pdf','04V':'horarios/horario-04V-AquaSample.pdf','FS':'horarios/horario-FullStack-AquaChile.pdf'};
 
 /* ======================= ARTE TEMÁTICO (SVG animado) ======================= */
@@ -723,8 +727,8 @@ function videoChecker(k){
 
 function scheduleBlock(k){
   const sc=SCHED[k];let last='';
-  const rows=sc.rows.map(r=>{const h=fechaLarga(r)!==last?`<tr class="day-h"><td colspan="6">${fechaLarga(r)} · ${r.clase}</td></tr>`:'';last=fechaLarga(r);
-    return `${h}<tr data-n="${r.n}"><td class="n">${String(r.n).padStart(2,'0')}</td><td class="g">${esc(r.grupo)}</td><td class="t">${r.inicio} – ${r.fin}</td><td class="hide-m" style="color:var(--muted)">${r.dur}</td><td class="hide-m" style="color:var(--muted);font-size:13px">${untilTxt(r)}</td><td style="text-align:right"><button class="btn sm" onclick="dlICS('${k}',${r.n})" title="Agregar a mi calendario">📅 .ics</button></td></tr>`}).join('');
+  const rows=sc.rows.map(r=>{const h=fechaLarga(r)!==last?`<tr class="day-h"><td colspan="6"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between"><span>${fechaLarga(r)} · ${r.clase}</span>${teamsBtn({...r,sec:k},'pri')}</div></td></tr>`:'';last=fechaLarga(r);
+    return `${h}<tr data-n="${r.n}"><td class="n">${String(r.n).padStart(2,'0')}</td><td class="g">${esc(r.grupo)}</td><td class="t">${r.inicio} – ${r.fin}</td><td class="hide-m" style="color:var(--muted)">${r.dur}</td><td class="hide-m" style="color:var(--muted);font-size:13px">${untilTxt(r)}</td><td style="text-align:right;white-space:nowrap">${teamsBtn({...r,sec:k})} <button class="btn sm" onclick="dlICS('${k}',${r.n})" title="Agregar a mi calendario">📅 .ics</button></td></tr>`}).join('');
   return `
   <div class="card rv" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
     <div class="mono" style="font-size:13px;color:var(--muted)">${esc(sc.head)}</div>
@@ -732,7 +736,8 @@ function scheduleBlock(k){
   </div></div>
   <div class="search rv" style="margin-bottom:12px"><span>🔎</span><input type="text" placeholder="Busca tu grupo en esta sección…" oninput="hlRows(this.value)"></div>
   <div class="rub-wrap rv"><table class="sched"><thead><tr><th>N.º</th><th>Grupo</th><th>Bloque</th><th class="hide-m">Tiempo</th><th class="hide-m">Cuándo</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="alert bad rv" style="margin-top:16px"><span class="ic">⏰</span><div><b>Tu horario es obligatorio</b><p>El orden fue sorteado al azar (Fisher-Yates) y todos los grupos tienen el mismo tiempo. Llega <b>al menos 15 minutos antes</b> con todo funcionando${SECTIONS[k].subject==='movil'?' (teléfono cargado, APK instalada, backend corriendo, Swagger abierto)':' (frontend, backend y Swagger listos)'}. Ante cualquier duda, prevalece el <b>PDF oficial</b>.</p></div></div>`;
+  <div class="alert bad rv" style="margin-top:16px"><span class="ic">⏰</span><div><b>Tu horario es obligatorio</b><p>El orden fue sorteado al azar (Fisher-Yates) y todos los grupos tienen el mismo tiempo. Llega <b>al menos 15 minutos antes</b> con todo funcionando${SECTIONS[k].subject==='movil'?' (teléfono cargado, APK instalada, backend corriendo, Swagger abierto)':' (frontend, backend y Swagger listos)'}. Ante cualquier duda, prevalece el <b>PDF oficial</b>.</p></div></div>
+  <div class="alert warn rv" style="margin-top:12px"><span class="ic">🎥</span><div><b>Reunión de Teams</b><p>Cada clase tiene su enlace de Teams (botón 🎥). Teams solo agenda en bloques de 30 minutos, por lo que la invitación puede mostrar una hora levemente distinta: <b>tu hora oficial es la del PDF</b> (la de esta tabla).</p></div></div>`;
 }
 
 function flowBlock(k){
@@ -894,7 +899,7 @@ function openEv(sec,n){const r=SCHED[sec].rows[n-1],S=SECTIONS[sec],sub=SUBJECTS
   <span class="pill" style="color:${S.c};border-color:${S.c}66">${sub.code} · ${sec==='FS'?'Full Stack':'Sección '+sec}</span>
   <h3 style="margin:12px 0 0;font-size:24px">${esc(r.grupo)}</h3>
   <dl><dt>Proyecto</dt><dd>${S.name} · ${esc(S.client)}</dd><dt>Día</dt><dd>${fechaLarga(r)} de 2026</dd><dt>Bloque</dt><dd class="mono" style="color:${S.c}">${r.inicio} – ${r.fin}</dd><dt>Tiempo</dt><dd>${r.dur} (${PRESENT_MIN} min presentación)</dd><dt>Orden</dt><dd>N.º ${r.n} · ${r.clase}</dd><dt>Cuándo</dt><dd>${untilTxt(r)}</dd></dl>
-  <div class="chiprow"><button class="btn sm pri" onclick="dlICS('${sec}',${n})">📅 Agregar a mi calendario</button><a class="btn sm" href="#/${S.subject}/${sec}" onclick="closeModal()">Ver guía de la sección →</a></div>`;
+  <div class="chiprow">${teamsUrl({...r,sec})?`<a class="btn sm pri" href="${teamsUrl({...r,sec})}" target="_blank" rel="noopener">🎥 Unirse a Teams</a>`:''}<button class="btn sm ${teamsUrl({...r,sec})?'':'pri'}" onclick="dlICS('${sec}',${n})">📅 Agregar a mi calendario</button><a class="btn sm" href="#/${S.subject}/${sec}" onclick="closeModal()">Ver guía de la sección →</a></div>`;
   $('#modal').classList.add('open')}
 function closeModal(){$('#modal').classList.remove('open')}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
