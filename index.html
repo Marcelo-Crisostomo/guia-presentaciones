@@ -585,6 +585,17 @@ function dlCSV(sec){const rows=allRows().filter(r=>!sec||r.sec===sec);download(`
 const TEAMS={'03D|Clase 1':'https://teams.microsoft.com/meet/2645602028518999?p=zmislchaGqezsxqXfW','01D|Clase 1':'https://teams.microsoft.com/meet/2414358689957987?p=JtJe0KGYKmUQVZHPH4','02D|Clase 1':'https://teams.microsoft.com/meet/2656270296903905?p=oJfIlbE282cRfcGmJO','01D|Clase 2':'https://teams.microsoft.com/meet/2579058095034212?p=MrGXkj6yuWNde9vkW5','04V|Clase 1':'https://teams.microsoft.com/meet/2787263042910169?p=GqtJSpKBKVBBjm3GQY','FS|Clase 1':'https://teams.microsoft.com/meet/2776992892318424?p=NRgSNc0fiPUztBBpC2','04V|Clase 2':'https://teams.microsoft.com/meet/2506370663746098?p=ubBjPR6ufLuvtbJKLd','02D|Clase 2':'https://teams.microsoft.com/meet/2598371291344725?p=9q7ld05iw0GaZqLRuh','03D|Clase 2':'https://teams.microsoft.com/meet/2301030091343268?p=dKTnUUgdcSIOG9A8bx','FS|Clase 2':'https://teams.microsoft.com/meet/2356208170679728?p=FD76gg1XCKuATpFYYo'};
 function teamsUrl(r){return TEAMS[r.sec+'|'+r.clase]||''}
 function teamsBtn(r,cls){const u=teamsUrl(r);return u?`<a class="btn sm ${cls||''}" href="${u}" target="_blank" rel="noopener" title="Unirse a la reunión de Teams">🎥 Teams</a>`:''}
+/* Documentos oficiales de la evaluación por sección */
+const DOCS={
+ '01D':[['📄','EA4 · Encargo','Documento de entrega (encargo + rúbrica)','documentos/01D-OftApp-EA4-Encargo.pdf'],['🎤','EA5 · Defensa','Documento de presentación (defensa + rúbrica)','documentos/01D-OftApp-EA5-Defensa.pdf']],
+ '02D':[['📄','EA4 · Encargo','Documento de entrega (encargo + rúbrica)','documentos/02D-AquaCheck-EA4-Encargo.pdf'],['🎤','EA5 · Defensa','Documento de presentación (defensa + rúbrica)','documentos/02D-AquaCheck-EA5-Defensa.pdf']],
+ '03D':[['📄','EA4 · Encargo','Documento de entrega (encargo + rúbrica)','documentos/03D-Lince-EA4-Encargo.pdf'],['🎤','EA5 · Defensa','Documento de presentación (defensa + rúbrica)','documentos/03D-Lince-EA5-Defensa.pdf']],
+ '04V':[['📄','EA4 · Encargo','Documento de entrega (encargo + rúbrica)','documentos/04V-Aldemar-EA4-Encargo.pdf'],['🎤','EA5 · Defensa','Documento de presentación (defensa + rúbrica)','documentos/04V-Aldemar-EA5-Defensa.pdf']],
+ 'FS':[['🎤','Evaluación Parcial 3','Documento único de presentación (DSY1104 · AquaChile)','documentos/FullStack-AquaChile-Evaluacion-Parcial-3.pdf']]
+};
+function docsBlock(k){const d=DOCS[k]||[];if(!d.length)return '';
+  return `<div class="card rv" style="margin-bottom:16px"><div class="eyebrow">Documentos oficiales</div><h3 style="margin:8px 0 12px">⬇ Descarga los documentos de la evaluación</h3>
+  <div class="grid ${d.length>1?'g2':''}">${d.map(([ic,t,desc,href])=>`<a class="card" href="${href}" download style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit"><span style="font-size:28px">${ic}</span><span style="flex:1"><b style="display:block">${t}</b><small style="color:var(--muted)">${desc} · PDF</small></span><span class="btn sm pri">⬇ Descargar</span></a>`).join('')}</div></div>`}
 const PDFS={'01D':'horarios/horario-01D-OftApp.pdf','02D':'horarios/horario-02D-AquaCheck.pdf','03D':'horarios/horario-03D-Lince.pdf','04V':'horarios/horario-04V-AquaSample.pdf','FS':'horarios/horario-FullStack-AquaChile.pdf'};
 
 /* ======================= ARTE TEMÁTICO (SVG animado) ======================= */
@@ -705,7 +716,7 @@ function viewSubject(k){
 
 function deliverables(k){
   const S=SECTIONS[k],mob=S.subject==='movil';
-  return `<div class="grid g3">
+  return `${docsBlock(k)}<div class="grid g3">
     ${mob?`<div class="card rv"><div class="eyebrow">Entrega AVA · 1</div><h3 style="margin:8px 0">📦 APK release firmada</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px"><li>Archivo <span class="kbd">.apk</span> release, firmado e instalable.</li><li>Versionado (versionCode / versionName).</li><li>Es la misma APK que instalarán en el teléfono para presentar.</li><li>⚠️ Nunca subir el <span class="kbd">.jks</span> ni contraseñas.</li></ul></div>`:''}
     <div class="card rv"><div class="eyebrow">Entrega AVA · ${mob?2:1}</div><h3 style="margin:8px 0">🐙 Repositorio GitHub</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px">
       ${mob?`<li>Enlace a GitHub <b>público</b> con app Android + backend Spring Boot.</li><li>README: integrantes, problemática, arquitectura, endpoints, URL Swagger, pasos de instalación de la APK.</li><li>Evidencia de pruebas y cobertura, commits de todos y Trello.</li>`:
@@ -828,7 +839,7 @@ function viewSection(sub,k){
     ${scheduleBlock(k)}
   </section>
 
-  <section class="blk" id="entrega"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">03</span>Entregables</div><h2>Qué subir a AVA</h2></div></div>
+  <section class="blk" id="entrega"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">03</span>Entregables</div><h2>Documentos y qué subir a AVA</h2></div></div>
     ${deliverables(k)}
     <div style="margin-top:16px">${videoChecker(k)}</div>
   </section>
