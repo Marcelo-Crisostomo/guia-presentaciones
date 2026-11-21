@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Presentaciones EV3</title>
+<meta name="description" content="Guía oficial de presentaciones al cliente: horarios, flujo de 10 minutos, rúbricas y entregables por asignatura y sección.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --bg2:#0a0f1a; --card:#0d1422; --card2:#111a2b; --line:#1c2740; --line2:#26344f;
+  --text:#e8eefc; --muted:#93a1bd; --dim:#62708c;
+  --accent:#7c9cff; --accent2:#a78bfa; --glow:124,156,255;
+  --ok:#34d399; --warn:#fbbf24; --bad:#f87171;
+  --r:16px; --font:'Inter',system-ui,sans-serif; --head:'Space Grotesk','Inter',sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.15;margin:0;letter-spacing:-.02em}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+
+/* background */
+#bgfx{position:fixed;inset:0;z-index:-2;pointer-events:none}
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:48px 48px;mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 75%)}
+.bg-glow{position:fixed;width:900px;height:900px;border-radius:50%;filter:blur(120px);opacity:.18;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,rgb(var(--glow)),transparent 65%);top:-450px;left:50%;transform:translateX(-50%);transition:background .8s}
+
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,13,.72);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700}
+.brand .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 24px rgba(var(--glow),.5)}
+.brand small{display:block;font:500 11px var(--mono);color:var(--muted);letter-spacing:.04em}
+.navlinks{margin-left:auto;display:flex;gap:4px}
+.navlinks a{padding:8px 12px;border-radius:10px;text-decoration:none;color:var(--muted);font-size:14px;transition:.2s}
+.navlinks a:hover,.navlinks a.on{color:var(--text);background:var(--card2)}
+@media(max-width:700px){.navlinks a .t{display:none}.brand small{display:none}}
+
+/* crumbs */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 12px var(--mono);color:var(--dim);margin:26px 0 10px}
+.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--text)}
+
+/* generic */
+.eyebrow{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{color:var(--muted);font-size:17px;max-width:720px}
+.card{background:linear-gradient(180deg,var(--card),rgba(13,20,34,.6));border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font:600 12px var(--mono);border:1px solid var(--line2);color:var(--muted);background:rgba(255,255,255,.02)}
+.pill.acc{color:var(--accent);border-color:rgba(var(--glow),.4);background:rgba(var(--glow),.08)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--line2);background:var(--card2);cursor:pointer;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.pri{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#050810;box-shadow:0 8px 30px -8px rgba(var(--glow),.7)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:10px}
+section.blk{padding:44px 0;border-top:1px solid var(--line)}
+section.blk:first-of-type{border-top:0}
+.blk-h{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.blk-h h2{font-size:clamp(24px,3.2vw,32px)}
+.blk-h p{margin:6px 0 0;color:var(--muted)}
+.num{font:700 13px var(--mono);color:var(--accent);margin-right:10px}
+ul.clean{list-style:none;padding:0;margin:0}
+ul.ticks li{position:relative;padding-left:24px;margin:7px 0}
+ul.ticks li:before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:10px;border-radius:3px;border:2px solid var(--accent);box-shadow:0 0 10px rgba(var(--glow),.5)}
+.kbd{font:600 12px var(--mono);padding:2px 7px;border-radius:6px;background:var(--card2);border:1px solid var(--line2)}
+.alert{border-radius:14px;padding:16px 18px;border:1px solid;display:flex;gap:12px;align-items:flex-start}
+.alert.bad{border-color:rgba(248,113,113,.35);background:rgba(248,113,113,.07)}
+.alert.warn{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}
+.alert.ok{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
+.alert .ic{font-size:20px;line-height:1}
+.alert>div>b{display:block;margin-bottom:2px}
+.alert p{margin:0;color:var(--muted);font-size:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* view transition */
+#app{min-height:70vh;animation:viewIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes viewIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* HERO home */
+.hero{padding:70px 0 40px;text-align:left}
+.hero h1{font-size:clamp(36px,6.4vw,72px);font-weight:700;max-width:900px}
+.grad{background:linear-gradient(110deg,var(--text) 10%,var(--accent) 45%,var(--accent2) 70%,var(--text) 95%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.hero .lead{margin:18px 0 26px}
+.typing{font:500 14px var(--mono);color:var(--muted);margin-top:22px}
+.typing .cur{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{padding:16px;border:1px solid var(--line);border-radius:14px;background:rgba(13,20,34,.55)}
+.stat b{display:block;font:700 30px var(--head)}
+.stat span{color:var(--muted);font-size:13px}
+
+/* subject cards */
+.subj{display:block;text-decoration:none;overflow:hidden;min-height:280px;transition:transform .35s,border-color .35s}
+.subj:hover{transform:translateY(-4px);border-color:var(--accent)}
+.subj h3{font-size:26px;margin:10px 0 6px}
+.subj p{color:var(--muted);margin:0 0 16px}
+.subj .go{position:absolute;right:20px;bottom:18px;font:600 13px var(--mono);color:var(--accent)}
+.subj .deco{position:absolute;right:-40px;top:-40px;width:200px;height:200px;opacity:.5}
+.chiprow{display:flex;flex-wrap:wrap;gap:8px}
+
+/* search */
+.search{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:4px 6px 4px 14px;transition:.2s}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(var(--glow),.12)}
+.search input{flex:1;background:transparent;border:0;outline:0;color:var(--text);font:15px var(--font);padding:11px 0;min-width:0}
+.results{margin-top:10px;display:grid;gap:8px}
+.res{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);animation:viewIn .35s}
+.res .who{font-weight:600}
+.res .when{font:600 13px var(--mono);color:var(--accent)}
+
+/* section cards */
+.sec{display:flex;flex-direction:column;text-decoration:none;padding:0;overflow:hidden;transition:transform .35s,border-color .35s,box-shadow .35s}
+.sec:hover{transform:translateY(-4px);border-color:var(--c);box-shadow:0 20px 50px -25px var(--c)}
+.sec .art{height:150px;position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.sec .body{padding:18px 20px 20px}
+.sec h3{font-size:22px;margin:8px 0 4px}
+.sec p{margin:0;color:var(--muted);font-size:14px}
+.sec .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+/* section hero */
+.shero{position:relative;padding:20px 0 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+@media(max-width:860px){.shero{grid-template-columns:1fr}}
+.shero h1{font-size:clamp(34px,5.4vw,60px)}
+.shero .client{font:500 14px var(--mono);color:var(--muted);margin-top:10px}
+.shero .viz{aspect-ratio:1/1;max-width:420px;width:100%;justify-self:center;position:relative}
+.kpis{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.kpi{padding:10px 14px;border-radius:12px;border:1px solid var(--line2);background:rgba(13,20,34,.6)}
+.kpi b{display:block;font:700 18px var(--head)}
+.kpi span{font-size:12px;color:var(--muted)}
+.tabs{position:sticky;top:62px;z-index:40;background:rgba(5,7,13,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin:0 -20px;padding:0 20px}
+.tabs .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{white-space:nowrap;padding:13px 12px;font-size:13px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;transition:.2s}
+.tabs a:hover{color:var(--text)}
+.tabs a.on{color:var(--text);border-color:var(--accent)}
+
+/* problem */
+.prob{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:800px){.prob{grid-template-columns:1fr}}
+.prob .card h4{font-size:15px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.prob .card p{margin:0;color:var(--muted);font-size:14px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.stack span{font:500 12px var(--mono);padding:5px 9px;border-radius:8px;background:var(--card2);border:1px solid var(--line);color:var(--muted)}
+
+/* flow timeline */
+.tl-bar{display:flex;height:42px;border-radius:12px;overflow:hidden;border:1px solid var(--line2);margin-bottom:26px}
+.tl-bar div{display:grid;place-items:center;font:600 11px var(--mono);color:#050810;position:relative;cursor:pointer;transition:filter .2s;min-width:0;overflow:hidden;white-space:nowrap}
+.tl-bar div:hover{filter:brightness(1.2)}
+.tl-bar div.post{background:repeating-linear-gradient(45deg,var(--card2),var(--card2) 6px,var(--line) 6px,var(--line) 12px)!important;color:var(--muted)}
+.flow{position:relative;padding-left:34px}
+.flow:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),transparent)}
+.step{position:relative;margin-bottom:16px}
+.step .dot{position:absolute;left:-34px;top:20px;width:24px;height:24px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);display:grid;place-items:center;font:700 11px var(--mono);color:var(--accent);box-shadow:0 0 0 5px var(--bg),0 0 18px rgba(var(--glow),.5)}
+.step.post .dot{border-style:dashed}
+.step .card{padding:18px 20px}
+.step .hd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.step h3{font-size:19px}
+.step .time{font:700 13px var(--mono);color:var(--accent);padding:4px 10px;border-radius:8px;background:rgba(var(--glow),.1)}
+.step .say{margin:10px 0 0;padding:12px 14px;border-left:3px solid var(--accent2);background:rgba(167,139,250,.06);border-radius:0 10px 10px 0;color:#cdd6ee;font-style:italic;font-size:14px}
+.step .cols{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:14px}
+@media(max-width:760px){.step .cols{grid-template-columns:1fr}}
+.step h5{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.step ul{margin:0;padding-left:18px}
+.step li{margin:4px 0;font-size:14px}
+.rub-ref{display:flex;flex-wrap:wrap;gap:6px}
+.rub-ref span{font:600 11px var(--mono);padding:4px 8px;border-radius:7px;background:rgba(var(--glow),.1);color:var(--accent);border:1px solid rgba(var(--glow),.25)}
+.checks{display:none;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2)}
+body.teacher .checks{display:block}
+.checks label{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;cursor:pointer}
+.checks input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px}
+
+/* rubric */
+.rub{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.rub-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+.rub th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:12px 14px;background:var(--card2);border-bottom:1px solid var(--line)}
+.rub td{padding:14px;border-bottom:1px solid var(--line);vertical-align:top}
+.rub tr:last-child td{border-bottom:0}
+.rub td:first-child{min-width:220px}
+.rub td.w{font:700 18px var(--head);color:var(--accent);text-align:right;white-space:nowrap}
+.rub .lv{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.rub .lv b{color:var(--text);font-weight:600}
+.wbar{height:6px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.wbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.lvls{display:none;gap:6px;flex-wrap:wrap;margin-top:10px}
+body.teacher .lvls{display:flex}
+.lvls button{padding:5px 9px;border-radius:8px;border:1px solid var(--line2);background:var(--bg2);cursor:pointer;font:600 12px var(--mono);color:var(--muted)}
+.lvls button.on{background:var(--accent);color:#050810;border-color:var(--accent)}
+
+/* teacher panel */
+.tpanel{display:none}
+body.teacher .tpanel{display:block}
+.score{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:700px){.score{grid-template-columns:repeat(2,1fr)}}
+.score .kpi b{font-size:26px}
+.toggle{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;font-weight:600;font-size:14px}
+.toggle .sw{width:42px;height:24px;border-radius:99px;background:var(--line2);position:relative;transition:.25s}
+.toggle .sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.25s}
+body.teacher .toggle .sw{background:var(--accent)}
+body.teacher .toggle .sw:after{left:21px}
+select,textarea,input[type=text]{background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;font:14px var(--font);max-width:100%}
+textarea{width:100%;min-height:80px;resize:vertical}
+
+/* schedule table */
+.sched{width:100%;border-collapse:collapse;font-size:14px}
+.sched th{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sched td{padding:12px;border-bottom:1px solid var(--line)}
+.sched tr{transition:background .2s}
+.sched tbody tr:hover{background:rgba(255,255,255,.02)}
+.sched tr.hit{background:rgba(var(--glow),.12)}
+.sched .t{font:600 14px var(--mono);white-space:nowrap}
+.sched .n{font:700 13px var(--mono);color:var(--dim)}
+.sched .g{font-weight:600}
+.day-h td{background:var(--card2);font:600 12px var(--mono);color:var(--accent);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:700px){.sched .hide-m{display:none}}
+
+/* calendar */
+.cal-filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.cal-filters button{padding:7px 12px;border-radius:999px;border:1px solid var(--line2);background:var(--card);cursor:pointer;font:600 12px var(--mono);color:var(--muted);display:inline-flex;align-items:center;gap:7px;transition:.2s}
+.cal-filters button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cal-filters button.on{color:var(--text);border-color:var(--c,var(--accent));background:color-mix(in srgb,var(--c,var(--accent)) 14%,transparent)}
+.cal{display:grid;grid-template-columns:56px repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.cal .dh{padding:12px 8px;text-align:center;border-bottom:1px solid var(--line);border-left:1px solid var(--line);background:var(--card2)}
+.cal .dh b{display:block;font:700 22px var(--head)}
+.cal .dh span{font:600 11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.cal .dh.today{box-shadow:inset 0 -3px 0 var(--accent)}
+.cal .axis{position:relative;border-right:0}
+.cal .col{position:relative;border-left:1px solid var(--line)}
+.cal .hl{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.05)}
+.cal .hlab{position:absolute;right:6px;font:500 10px var(--mono);color:var(--dim);transform:translateY(-50%)}
+.cal .gap{position:absolute;left:0;right:0;display:grid;place-items:center;font:600 10px var(--mono);color:var(--dim);background:repeating-linear-gradient(135deg,transparent,transparent 6px,rgba(255,255,255,.025) 6px,rgba(255,255,255,.025) 12px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ev{position:absolute;left:4px;right:4px;border-radius:8px;padding:3px 7px;overflow:hidden;cursor:pointer;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 22%,var(--card));transition:transform .2s,box-shadow .2s,opacity .3s;animation:evIn .5s backwards}
+@keyframes evIn{from{opacity:0;transform:scale(.9)}}
+.ev:hover{transform:scale(1.03);z-index:5;box-shadow:0 8px 24px -8px var(--c)}
+.ev .et{font:600 10.5px var(--mono);color:var(--c);display:block;line-height:1.3}
+.ev .en{font-size:11.5px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.ev.dim{opacity:.12;pointer-events:none}
+.ev.hit{outline:2px solid #fff;z-index:6;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 30%,transparent)}}
+.agenda{display:none}
+@media(max-width:820px){.cal{display:none}.agenda{display:block}}
+.agenda .day{margin-bottom:18px}
+.agenda h4{font:600 13px var(--mono);color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.agenda .it{display:grid;grid-template-columns:118px 1fr;gap:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c);margin-bottom:6px;cursor:pointer}
+.agenda .it .t{font:600 12.5px var(--mono)}
+.agenda .it small{display:block;color:var(--muted);font:500 11px var(--mono)}
+.agenda .it.dim{display:none}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;background:rgba(2,4,8,.7);backdrop-filter:blur(6px);padding:16px}
+.modal.open{display:grid;animation:viewIn .3s}
+.modal .box{max-width:460px;width:100%;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:24px;position:relative;box-shadow:0 30px 80px -20px rgba(0,0,0,.8)}
+.modal .x{position:absolute;right:14px;top:12px;background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted)}
+.modal dl{display:grid;grid-template-columns:110px 1fr;gap:8px 12px;margin:16px 0;font-size:14px}
+.modal dt{color:var(--dim);font:600 12px var(--mono);text-transform:uppercase;padding-top:2px}
+.modal dd{margin:0;font-weight:500}
+
+/* video check */
+.drop{border:2px dashed var(--line2);border-radius:var(--r);padding:26px;text-align:center;cursor:pointer;transition:.2s}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(var(--glow),.05)}
+.vres{margin-top:12px;display:grid;gap:6px}
+.vres div{font-size:14px}
+
+footer{border-top:1px solid var(--line);padding:30px 0 50px;color:var(--dim);font-size:13px;margin-top:40px}
+
+/* ---------- themed art ---------- */
+svg .spin{transform-origin:center;animation:spin 18s linear infinite}
+svg .spinr{transform-origin:center;animation:spin 26s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eye-scan{animation:scan 3.2s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(-90px);opacity:0}15%,85%{opacity:1}50%{transform:translateY(90px)}}
+.pupil{animation:pupil 5s ease-in-out infinite;transform-origin:center}
+@keyframes pupil{0%,100%{transform:scale(1)}45%{transform:scale(.6)}55%{transform:scale(.6)}}
+.lid{animation:blinkEye 6s infinite;transform-origin:center}
+@keyframes blinkEye{0%,46%,54%,100%{transform:scaleY(1)}50%{transform:scaleY(.05)}}
+.bubble{animation:rise linear infinite;opacity:.0}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.8}100%{transform:translateY(-420px);opacity:0}}
+.light{animation:tl 6s infinite}
+.light.y{animation-delay:2s}.light.g{animation-delay:4s}
+@keyframes tl{0%,30%{opacity:1;filter:drop-shadow(0 0 12px currentColor)}33%,100%{opacity:.15;filter:none}}
+.ring{transform-origin:center;transform-box:fill-box;animation:ring 3s ease-out infinite}
+.ring.b{animation-delay:1s}.ring.c{animation-delay:2s}
+@keyframes ring{from{transform:scale(.2);opacity:.9}to{transform:scale(1.6);opacity:0}}
+.sweep{transform-origin:210px 210px;animation:spin 4s linear infinite}
+.pin{animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.dash{stroke-dasharray:6 8;animation:dashm 1.4s linear infinite}
+@keyframes dashm{to{stroke-dashoffset:-28}}
+.wave{animation:wave 7s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(-30px)}}
+.buoy{animation:bob 3s ease-in-out infinite}
+.mark{animation:pop 4.8s infinite backwards;transform-box:fill-box;transform-origin:center}
+@keyframes pop{0%{transform:scale(0);opacity:0}8%{transform:scale(1.3);opacity:1}14%,80%{transform:scale(1);opacity:1}90%,100%{opacity:0;transform:scale(1)}}
+.floatc{animation:floatc 6s ease-in-out infinite}
+@keyframes floatc{50%{transform:translateY(-12px)}}
+.spark{animation:sparkle 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes sparkle{50%{transform:scale(.4) rotate(45deg);opacity:.4}}
+.count{font:700 13px var(--mono)}
+
+@media print{
+  nav.top,.tabs,#bgfx,.bg-grid,.bg-glow,.btn,.cal-filters,.toggle,footer,.drop{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.rub-wrap{border-color:#ccc;background:#fff}
+  .rv{opacity:1;transform:none}
+  .step .say{color:#333}
+}
+</style>
+</head>
+<body>
+<canvas id="bgfx"></canvas><div class="bg-grid"></div><div class="bg-glow" id="glow"></div>
+
+<nav class="top"><div class="wrap">
+  <a class="brand" href="#/"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#050810" stroke-width="2.6" stroke-linecap="round"><path d="M8 6 2 12l6 6M16 6l6 6-6 6"/></svg></span><span>Presentaciones EV3<small>Guía para estudiantes · Nov 2026</small></span></a>
+  <div class="navlinks">
+    <a href="#/" data-nav="home">⌂<span class="t">&nbsp;Inicio</span></a>
+    <a href="#/movil" data-nav="movil">📱<span class="t">&nbsp;Móviles</span></a>
+    <a href="#/fullstack" data-nav="fullstack">🧩<span class="t">&nbsp;Full Stack</span></a>
+    <a href="#/calendario" data-nav="cal">🗓<span class="t">&nbsp;Calendario</span></a>
+  </div>
+</div></nav>
+
+<main class="wrap" id="app"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+
+<footer><div class="wrap">
+  Horarios extraídos directamente de los PDF oficiales del sorteo (orden aleatorio Fisher-Yates). Ante cualquier diferencia, <b>prevalece el PDF oficial</b> descargable en cada sección. Hora local de Chile continental.
+</div></footer>
+
+<script>
+/* ======================= HORARIOS (generados desde los PDF oficiales — no editar a mano) ======================= */
+const SCHED = {"01D": {"rows": [{"n": 1, "grupo": "Cortizol67 + Saldivia + Sepulveda", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "13:40", "fin": "14:00", "dur": "20 min"}, {"n": 2, "grupo": "Los Debuggers", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "14:00", "fin": "14:20", "dur": "20 min"}, {"n": 3, "grupo": "Salu por eso", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "14:20", "fin": "14:40", "dur": "20 min"}, {"n": 4, "grupo": "Vitoco Lovers", "clase": "Clase 2", "fecha": "2026-11-24", "dia": "martes", "inicio": "10:00", "fin": "10:20", "dur": "20 min"}, {"n": 5, "grupo": "CodeMóvil", "clase": "Clase 2", "fecha": "2026-11-24", "dia": "martes", "inicio": "10:20", "fin": "10:40", "dur": "20 min"}, {"n": 6, "grupo": "Los Arma secreta", "clase": "Clase 2", "fecha": "2026-11-24", "dia": "martes", "inicio": "10:40", "fin": "11:00", "dur": "20 min"}, {"n": 7, "grupo": "Sin Economia Díaz x2", "clase": "Clase 2", "fecha": "2026-11-24", "dia": "martes", "inicio": "11:00", "fin": "11:20", "dur": "20 min"}, {"n": 8, "grupo": "grupo solitarios 9 Valle + neumonia Carrasco + Gerardo Ávila + Angela Frez", "clase": "Clase 2", "fecha": "2026-11-24", "dia": "martes", "inicio": "11:20", "fin": "11:40", "dur": "20 min"}, {"n": 9, "grupo": "Bizcochitos", "clase": "Clase 2", "fecha": "2026-11-24", "dia": "martes", "inicio": "11:40", "fin": "12:00", "dur": "20 min"}], "head": "Clase 1: lunes, 23 de noviembre de 2026 · 13:40 a 15:00 · 3 grupos Clase 2: martes, 24 de noviembre de 2026 · 10:00 a 12:00 · 6 grupos"}, "02D": {"rows": [{"n": 1, "grupo": "Matias miranda", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "08:30", "fin": "08:50", "dur": "20 min"}, {"n": 2, "grupo": "Los chiikawitas", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "08:50", "fin": "09:10", "dur": "20 min"}, {"n": 3, "grupo": "The pukekos 67", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "09:10", "fin": "09:30", "dur": "20 min"}, {"n": 4, "grupo": "Grupo 10 - Sepulveda + Zurita", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "09:30", "fin": "09:50", "dur": "20 min"}, {"n": 5, "grupo": "Los codigines", "clase": "Clase 2", "fecha": "2026-11-26", "dia": "jueves", "inicio": "08:30", "fin": "08:50", "dur": "20 min"}, {"n": 6, "grupo": "Smiling Friends", "clase": "Clase 2", "fecha": "2026-11-26", "dia": "jueves", "inicio": "08:50", "fin": "09:10", "dur": "20 min"}, {"n": 7, "grupo": "AquaCheck", "clase": "Clase 2", "fecha": "2026-11-26", "dia": "jueves", "inicio": "09:10", "fin": "09:30", "dur": "20 min"}, {"n": 8, "grupo": "Carlos Leal", "clase": "Clase 2", "fecha": "2026-11-26", "dia": "jueves", "inicio": "09:30", "fin": "09:50", "dur": "20 min"}, {"n": 9, "grupo": "CriticalCode - j Fernandez", "clase": "Clase 2", "fecha": "2026-11-26", "dia": "jueves", "inicio": "09:50", "fin": "10:10", "dur": "20 min"}, {"n": 10, "grupo": "Equipo NAM", "clase": "Clase 2", "fecha": "2026-11-26", "dia": "jueves", "inicio": "10:10", "fin": "10:30", "dur": "20 min"}], "head": "Clase 1: martes, 24 de noviembre de 2026 · 08:30 a 09:50 · 4 grupos Clase 2: jueves, 26 de noviembre de 2026 · 08:30 a 10:30 · 6 grupos"}, "03D": {"rows": [{"n": 1, "grupo": "Aura farmers ultra six sevens brainrot: Vicente Herrera, Nicolas Irarrazabal", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "10:00", "fin": "10:20", "dur": "20 min"}, {"n": 2, "grupo": "bachibros 🍇 🍈 🍉 : Matias Wenger, Amador Suarez, David Soto, Darithza Cardenas", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "10:20", "fin": "10:40", "dur": "20 min"}, {"n": 3, "grupo": "Claude-Code: Alexander Oyrazun, Nicolas Lopez, Pablo velasquez", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "10:40", "fin": "11:00", "dur": "20 min"}, {"n": 4, "grupo": "0 Atun: Alan Mancilla, Luis Figueroa", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "11:00", "fin": "11:20", "dur": "20 min"}, {"n": 5, "grupo": "PM interactive: Ignacio Catalán, Brayan Gonzalez, Gabriel Vargas", "clase": "Clase 1", "fecha": "2026-11-23", "dia": "lunes", "inicio": "11:20", "fin": "11:40", "dur": "20 min"}, {"n": 6, "grupo": "Patagonia-Dev: Luciano Garrido, Ignacio Salazar, Benjamin Aguero, Raúl Ferrini", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "08:30", "fin": "08:50", "dur": "20 min"}, {"n": 7, "grupo": "Surstromming: Anibal Toledo, Benjamin Sepulveda, Benjamin Yovanovich", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "08:50", "fin": "09:10", "dur": "20 min"}, {"n": 8, "grupo": "Api avengers: Luis Fermin, Vicente Krausse, Jeremy Ibañez(therian)", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "09:10", "fin": "09:30", "dur": "20 min"}, {"n": 9, "grupo": "SyntaxSoul : Matias Jeldres, Benjamin Montoya, Deiner Quero,Victor Huenchucheo", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "09:30", "fin": "09:50", "dur": "20 min"}], "head": "Clase 1: lunes, 23 de noviembre de 2026 · 10:00 a 12:00 · 5 grupos Clase 2: viernes, 27 de noviembre de 2026 · 08:30 a 09:50 · 4 grupos"}, "04V": {"rows": [{"n": 1, "grupo": "NotFound-Devs", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "19:00", "fin": "19:17:09", "dur": "17 min 9 s"}, {"n": 2, "grupo": "Guisante amigosh Altamirano Tenorio", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "19:17:09", "fin": "19:34:17", "dur": "17 min 9 s"}, {"n": 3, "grupo": "LosRoyales", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "19:34:17", "fin": "19:51:26", "dur": "17 min 9 s"}, {"n": 4, "grupo": "Pipeño", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "19:51:26", "fin": "20:08:34", "dur": "17 min 9 s"}, {"n": 5, "grupo": "B Delgado", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "20:08:34", "fin": "20:25:43", "dur": "17 min 9 s"}, {"n": 6, "grupo": "Manolo camina solo Hidalgo", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "20:25:43", "fin": "20:42:51", "dur": "17 min 9 s"}, {"n": 7, "grupo": "La Brigada Fantasma", "clase": "Clase 1", "fecha": "2026-11-24", "dia": "martes", "inicio": "20:42:51", "fin": "21:00", "dur": "17 min 9 s"}, {"n": 8, "grupo": "Six Sevenardos Retamales + Herrera", "clase": "Clase 2", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "19:00", "fin": "19:17:09", "dur": "17 min 9 s"}, {"n": 9, "grupo": "Donde Sotito", "clase": "Clase 2", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "19:17:09", "fin": "19:34:17", "dur": "17 min 9 s"}, {"n": 10, "grupo": "equipo tridente", "clase": "Clase 2", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "19:34:17", "fin": "19:51:26", "dur": "17 min 9 s"}, {"n": 11, "grupo": "🤷‍♀️  Santana y Gonzalez", "clase": "Clase 2", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "19:51:26", "fin": "20:08:34", "dur": "17 min 9 s"}], "head": "Clase 1: martes, 24 de noviembre de 2026 · 19:00 a 21:00 · 7 grupos Clase 2: miércoles, 25 de noviembre de 2026 · 19:00 a 20:20 · 4 grupos"}, "FS": {"rows": [{"n": 1, "grupo": "AquaDev", "clase": "Clase 1", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "11:30", "fin": "11:54", "dur": "24 min"}, {"n": 2, "grupo": "Los codigines", "clase": "Clase 1", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "11:54", "fin": "12:18", "dur": "24 min"}, {"n": 3, "grupo": "Sin Enonomía", "clase": "Clase 1", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "12:18", "fin": "12:42", "dur": "24 min"}, {"n": 4, "grupo": "AquaSelect", "clase": "Clase 1", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "12:42", "fin": "13:06", "dur": "24 min"}, {"n": 5, "grupo": "FOXHOUND", "clase": "Clase 1", "fecha": "2026-11-25", "dia": "miércoles", "inicio": "13:06", "fin": "13:30", "dur": "24 min"}, {"n": 6, "grupo": "The pukekos", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "12:10", "fin": "12:34", "dur": "24 min"}, {"n": 7, "grupo": "451 GenesisS E-Team", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "12:34", "fin": "12:58", "dur": "24 min"}, {"n": 8, "grupo": "Carlos Leal + Diego Díaz", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "12:58", "fin": "13:22", "dur": "24 min"}, {"n": 9, "grupo": "Los chiikawitas", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "13:22", "fin": "13:46", "dur": "24 min"}, {"n": 10, "grupo": "Smiling Friends", "clase": "Clase 2", "fecha": "2026-11-27", "dia": "viernes", "inicio": "13:46", "fin": "14:10", "dur": "24 min"}], "head": "Clase 1: miércoles, 25 de noviembre de 2026 · 11:30 a 13:30 · 5 grupos Clase 2: viernes, 27 de noviembre de 2026 · 12:10 a 14:10 · 5 grupos"}};
+
+/* ======================= CONFIGURACIÓN ======================= */
+const PRESENT_MIN = 10;          // minutos de presentación al cliente
+const BONUS = 0.2;               // 2 décimas
+const TODAY = new Date();
+
+const SUBJECTS = {
+  movil:{ code:'DSY1105', name:'Desarrollo de Aplicaciones Móviles', short:'Aplicaciones Móviles', icon:'📱',
+    desc:'4 secciones · 4 clientes reales · App Android nativa (Kotlin + Jetpack Compose) con backend Spring Boot.',
+    sections:['01D','02D','03D','04V'] },
+  fullstack:{ code:'DSY1104', name:'Desarrollo Fullstack II', short:'Full Stack', icon:'🧩',
+    desc:'1 sección · Cliente AquaChile · MVP web React + API REST con JWT, IA y despliegue.',
+    sections:['FS'] }
+};
+
+const MOBILE_RUBRIC = [
+  {id:'IE 3.1.1',w:12,t:'Funcionamiento completo de la app',d:'Demuestra el funcionamiento completo de la aplicación móvil, validando la interacción correcta entre interfaz y microservicios.',
+   lv:[[100,'Muy buen desempeño','Demuestra el funcionamiento con claridad y detalle de todos los elementos de los microservicios, mostrando dominio técnico.'],[60,'Aceptable','Explica la mayoría de los componentes; se observan confusiones o imprecisiones menores.'],[0,'No logrado','Explicación superficial o incompleta, sin dominio evidente.']]},
+  {id:'IE 3.1.2',w:12,t:'Microservicios: estructura, entidades, endpoints y persistencia',d:'Explica la estructura, lógica y funcionamiento de los microservicios desarrollados.',
+   lv:[[100,'Muy buen desempeño','Explica con claridad y profundidad entidades, endpoints y persistencia, justificando decisiones técnicas y con dominio completo del backend.'],[60,'Aceptable','Explica los principales componentes con omisiones menores o justificación incompleta.'],[0,'No logrado','Comprensión parcial, explicaciones vagas o con errores en la lógica de persistencia.']]},
+  {id:'IE 3.1.3',w:40,t:'Modificación en tiempo real',d:'Demuestra en tiempo real la modificación de una funcionalidad que afecta app, microservicios y base de datos.',
+   lv:[[100,'Muy buen desempeño','Integración o modificación funcional correcta que afecta app, BD y microservicios (objetivo: < 5 min, autónomo).'],[60,'Aceptable','Realiza la modificación con errores menores y/o necesita apoyo.'],[0,'No logrado','Intenta, pero no logra ejecutar el cambio correctamente.']]},
+  {id:'IE 3.2.1',w:12,t:'Ejecución de una prueba unitaria',d:'Demuestra la ejecución de una prueba explicando propósito, implementación y validación del resultado.',
+   lv:[[100,'Muy buen desempeño','Ejecuta una prueba funcional en vivo explicando cada paso y validando el resultado.'],[60,'Aceptable','La prueba presenta errores menores y/o se explica parcialmente.'],[0,'No logrado','Errores graves o sin validación funcional.']]},
+  {id:'IE 3.2.2',w:8,t:'Valor de las pruebas',d:'Explica cómo las pruebas contribuyen a la seguridad, estabilidad y confiabilidad.',
+   lv:[[100,'Muy buen desempeño','Explica con claridad el rol de las pruebas y cómo apoyan la calidad del software.'],[0,'No logrado','Explicación parcial sin relación técnica sólida.']]},
+  {id:'IE 3.3.1',w:8,t:'APK firmada',d:'Explica paso a paso la generación del APK firmado y su configuración.',
+   lv:[[100,'Muy buen desempeño','Explica detalladamente cada paso técnico para generar y firmar el APK.'],[0,'No logrado','Explica pasos generales, sin claridad técnica completa.']]},
+  {id:'IE 3.3.2',w:8,t:'Colaboración GitHub + Trello',d:'Expone su participación técnica con evidencia en GitHub y Trello.',
+   lv:[[100,'Muy buen desempeño','Evidencia claramente sus contribuciones técnicas en GitHub y Trello.'],[0,'No logrado','Justificación poco clara o baja participación técnica.']]}
+];
+const MOBILE_ENCARGO = [
+  ['IE 3.1.1','Todas las pantallas, formularios y flujos funcionales sin errores',15],
+  ['IE 3.1.2','Microservicios con base de datos operativa y endpoints funcionales',15],
+  ['IE 3.1.3','Integración app ↔ microservicios con CRUD completo',15],
+  ['IE 3.1.4','Consumo de API externa integrada visualmente',15],
+  ['IE 3.2.1','Pruebas unitarias con cobertura > 90% de la lógica',15],
+  ['IE 3.3.1','APK firmada con configuración técnica (build.gradle.kts)',10],
+  ['IE 3.3.2','GitHub + Trello con colaboración efectiva',15]
+];
+const L5 = (a,b,c,d,e)=>[[100,'Muy buen desempeño',a],[80,'Buen desempeño',b],[60,'Aceptable',c],[30,'Incipiente',d],[0,'No logrado',e]];
+const FS_RUBRIC = [
+  {id:'IE 3.1.2',w:10,t:'Arquitectura, lógica y persistencia',d:'Explica arquitectura, lógica y persistencia.',lv:L5('Explica técnicamente modelo, arquitectura y decisiones con soltura.','Explicación clara con pequeñas omisiones.','Conoce conceptos principales, pero justifica parcialmente.','Explicación confusa o dependiente de terceros.','No explica su implementación.')},
+  {id:'IE 3.2.3 + 3.3.4',w:10,t:'REST, Swagger y JWT',d:'Demuestra REST, Swagger y JWT.',lv:L5('Demuestra endpoints y seguridad, comprende peticiones y errores.','Demostración correcta con detalles menores.','Explica parcialmente API o autenticación.','Confunde fundamentos o no logra demostrarlos.','No demuestra comprensión de API/JWT.')},
+  {id:'IE 3.2.4',w:12,t:'Demostración integrada AquaChile',d:'Demostración integrada de la solución.',lv:L5('Recorre con éxito ofertas, postulación, CV, solicitudes y evaluación.','Demo coherente con incidencias menores.','Flujo demostrable solo en parte.','La demostración omite etapas centrales.','No logra demostrar un flujo integrado.')},
+  {id:'EA3 · IA y pruebas',w:8,t:'Fundamenta IA y estrategia de pruebas',d:'Explica modelo de IA, límites, pruebas y cobertura.',lv:L5('Explica modelo IA, límites, pruebas y cobertura con evidencia.','Argumenta correctamente con omisiones menores.','Describe IA o pruebas de modo superficial.','Desconoce criterios, resultados o comandos.','No puede explicar IA ni testing.')},
+  {id:'EA3 · Documentación',w:6,t:'Documentación y puesta en marcha',d:'Presenta documentación y puesta en marcha.',lv:L5('Orienta al cliente y reproduce despliegue, configuración y manuales.','Expone operación con mínimos detalles pendientes.','Explicación incompleta de entrega o despliegue.','Evidencia poco usable para el cliente.','No presenta documentación o ejecución.')},
+  {id:'EA3 · Individual',w:14,t:'Lenguaje técnico, participación y aportes Git',d:'Desempeño individual de cada integrante.',lv:L5('Intervención equilibrada, precisa y autónoma; aportes sustantivos comprobados.','Participa con lenguaje apropiado y aportes claros.','Interviene y evidencia aportes básicos, con vacilaciones.','Participación escasa o contribución poco sustentada.','No participa o no acredita aportes al proyecto.')}
+];
+const FS_ENCARGO = [
+  ['IE 3.1.1','Backend monolítico, modelo de datos y persistencia',5],
+  ['IE 3.2.1','API REST CRUD y Swagger/OpenAPI',4],
+  ['IE 3.2.2','Integración React–API y flujo de evaluación',5],
+  ['IE 3.3.1–3','JWT, sesión y control de acceso',5],
+  ['EA3','Gestión de ofertas, portal público y carpetas de CV',8],
+  ['EA3','Modelo de IA como apoyo laboral',4],
+  ['EA3','Pruebas unitarias y funcionales (≥ 85% front y back)',6],
+  ['EA3','Documentación, despliegue y repositorio',3]
+];
+
+/* ---------- flujo base móvil (se completa con el detalle de cada proyecto) ---------- */
+function mobileFlow(p){
+  return [
+    {t:'00:00 – 01:00',m:1,title:'Apertura: el problema del cliente',
+      say:`“Buenos días, somos el equipo ___. ${p.pitch}”`,
+      show:['Presentarse (nombre y rol de cada integrante en el proyecto).','Teléfono Android físico ya proyectado, con la app instalada desde la APK release.',p.problemShort,'Qué ganará el cliente con la app (1 frase de valor).'],
+      rub:['IE 3.1.1'], checks:['Teléfono proyectado y app abierta desde la APK release (no desde Android Studio).','El problema del cliente se explica en lenguaje de negocio.']},
+    {t:'01:00 – 04:00',m:3,title:'Demo en vivo del flujo principal',
+      say:`“Le mostramos cómo sería un día real usando ${p.name}.”`,
+      show:p.demo, rub:['IE 3.1.1','Encargo 3.1.1'], checks:p.demoChecks},
+    {t:'04:00 – 05:30',m:1.5,title:'Backend propio: Spring Boot + Swagger ↔ App',
+      say:'“Detrás de la app hay un servicio propio. Lo modificamos aquí y lo verá reflejado en el teléfono.”',
+      show:['Abrir Swagger UI / OpenAPI en el navegador con el backend corriendo.',`Explicar entidades principales: ${p.entities}.`,'Explicar base de datos y permisos por rol.','Ejecutar una petición (POST/PUT) y mostrar el mismo dato actualizado en la app (vía Retrofit).',p.backendExtra].filter(Boolean),
+      rub:['IE 3.1.2','Encargo 3.1.2','Encargo 3.1.3'], checks:['Swagger funcionando con backend activo.','El dato creado/modificado en Swagger aparece en el teléfono.','Explica entidades, endpoints y persistencia con fundamento.']},
+    {t:'05:30 – 06:30',m:1,title:'API externa integrada',
+      say:`“Además, la app se conecta a un servicio externo: ${p.apiName}.”`,
+      show:p.api, rub:['Encargo 3.1.4','IE 3.1.1'], checks:['La API externa responde y se ve integrada en la interfaz.','Explica la diferencia con su microservicio propio y el manejo de errores.']},
+    {t:'06:30 – 07:30',m:1,title:'Sin conexión: Room + sincronización',
+      say:'“En terreno a veces no hay señal. Miren qué pasa si se corta internet.”',
+      show:p.offline, rub:['IE 3.1.1'], checks:['Muestra «Modo offline» / «Pendiente de sincronizar».','Al reconectar, el dato llega al backend (verificable).']},
+    {t:'07:30 – 08:30',m:1,title:'Calidad: pruebas en vivo',
+      say:'“Para que la app sea confiable, la probamos automáticamente. Lo ejecutamos ahora.”',
+      show:['Ejecutar en vivo una prueba JUnit + MockK y explicar qué valida (entrada → resultado esperado).','Mostrar al menos un Compose UI Test (formulario con datos inválidos).','Mostrar reporte de cobertura (JaCoCo/Kover) > 90% en ViewModel + Repository.',`Casos clave: ${p.tests}.`,'Explicar al cliente cómo las pruebas dan seguridad, estabilidad y confiabilidad.'],
+      rub:['IE 3.2.1','IE 3.2.2','Encargo 3.2.1'], checks:['Prueba ejecutada en vivo y resultado validado.','Reporte de cobertura > 90% visible.','Explica el valor de las pruebas para el cliente.']},
+    {t:'08:30 – 09:15',m:0.75,title:'APK firmada y versión',
+      say:'“Esta es la versión lista para publicar, firmada digitalmente.”',
+      show:['Mostrar versionCode / versionName de la APK instalada.','Explicar signingConfigs en build.gradle.kts con variables seguras (local.properties / variables de entorno).','Explicar paso a paso cómo se generó la APK release firmada.','⚠️ Nunca mostrar el .jks ni contraseñas.'],
+      rub:['IE 3.3.1','Encargo 3.3.1'], checks:['Explica cada paso de la firma.','No expone secretos (.jks, passwords, API keys).']},
+    {t:'09:15 – 10:00',m:0.75,title:'Trabajo en equipo y cierre',
+      say:'“Así trabajamos como equipo. ¿Tiene alguna pregunta?”',
+      show:['GitHub público: commits, ramas e Insights/Activity de cada integrante.','Tablero Trello con tareas distribuidas.','Cada integrante nombra su aporte técnico concreto.','Cierre: resumen del valor entregado al cliente.'],
+      rub:['IE 3.3.2','Encargo 3.3.2'], checks:['Aportes de todos los integrantes visibles en GitHub.','Trello con tareas distribuidas.']},
+    {t:'Después de los 10 min',m:0,post:true,title:'Preguntas y modificación en vivo (40%)',
+      say:'El docente/cliente solicita un cambio. El estudiante lo implementa sin ayuda y explica el recorrido del dato.',
+      show:['Cambio transversal: entidad/DTO → endpoint Spring Boot → BD → Retrofit/Repository → ViewModel → pantalla Compose.',`Ejemplos posibles: ${p.mod}.`,'Probar el nuevo dato desde el teléfono y desde Swagger.','Objetivo de desempeño destacado: menos de 5 minutos, de forma autónoma.','Preguntas técnicas individuales: cualquier integrante puede ser consultado sobre cualquier parte.'],
+      rub:['IE 3.1.3 · 40%'], checks:['Modificó entidad, endpoint, persistencia y pantalla.','El cambio funciona en el teléfono y en Swagger.','Lo resolvió en < 5 min y sin ayuda.']}
+  ];
+}
+
+const SECTIONS = {
+ '01D':{subject:'movil',name:'OftApp',client:'MG Ingeniería Informática SpA',sector:'Salud visual · clínica oftalmológica de la Región de Los Lagos',
+  c:'#a78bfa',c2:'#22d3ee',glow:'167,139,250',art:'eye',
+  tagline:'Exámenes oftalmológicos centralizados, trazables y accesibles para pacientes con dificultad visual.',
+  problem:[['🧾','Resultados dispersos','Campimetría, topografía y agudeza visual se emiten en PDF, Excel o imágenes desde equipos antiguos que no se comunican entre sí.'],['📂','Sin ficha única','Los archivos se copian a carpetas, correos o papel: no existe una ficha digital por paciente y se pierde el historial.'],['👁️','Accesibilidad crítica','Los usuarios tienen dificultades visuales: contraste, TalkBack, texto ampliable y controles de 48 dp son obligatorios.']],
+  stack:['Kotlin','Jetpack Compose','Material 3','MVVM','Spring Boot','Swagger/OpenAPI','Retrofit','Room','PdfRenderer','Coil','EncryptedSharedPreferences / Keystore','JUnit + MockK','Compose UI Test','JaCoCo/Kover'],
+  pitch:'OftApp centraliza los exámenes oftalmológicos de cada paciente en una sola app, accesible para personas con baja visión.',
+  problemShort:'Explicar el problema: resultados en PDF, Excel e imágenes dispersos y sin ficha única por paciente.',
+  name:'OftApp',
+  demo:['Login por rol: paciente, tecnólogo/operador, médico y administración.','Registrar o consultar un paciente ficticio y cargar un examen.','Historial con búsqueda y filtros → detalle del examen.','Abrir el PDF integrado (PdfRenderer) y una imagen sintética de retina/topografía con zoom (Coil).','Accesibilidad: activar TalkBack o texto ampliado y recorrer login → listado → detalle → examen sin perder funciones.'],
+  demoChecks:['Roles diferenciados (paciente solo ve sus exámenes).','PDF e imagen con zoom funcionando.','Recorrido accesible con TalkBack o texto ampliado.'],
+  entities:'paciente ficticio, atención, examen, tipo, ojo evaluado, profesional, documento y estado',
+  backendExtra:'Mostrar que los permisos por rol también se validan en el servidor.',
+  apiName:'una API REST de salud de prueba (p. ej. HAPI FHIR) con datos sintéticos',
+  api:['Mostrar el servicio Retrofit hacia la API externa y su respuesta en pantalla.','Explicar el tratamiento de errores (sin red, 4xx/5xx).','Diferenciar API externa vs. microservicio propio.','Solo datos sintéticos: nunca datos clínicos reales.'],
+  offline:['Detener el backend o activar modo avión.','Consultar exámenes ya descargados desde Room.','Mostrar etiquetas «Modo offline» y «Sincronización pendiente».','Reconectar y sincronizar. Token de sesión protegido con almacenamiento cifrado (Android Keystore).'],
+  tests:'login éxito/error, validaciones, historial, fallo de API, fallback a Room y estados de sincronización',
+  mod:'agregar «observación breve» o «lateralidad» al examen'},
+ '02D':{subject:'movil',name:'AquaCheck',client:'AquaChile',sector:'Acuicultura · faenas de buceo',
+  c:'#38bdf8',c2:'#f97316',glow:'56,189,248',art:'dive',
+  tagline:'Pre-chequeo de buzos y equipos críticos con semáforo de aceptación, evidencias y bitácora post-inmersión.',
+  problem:[['🤿','Pre-chequeo manual','Los antecedentes del buzo (edad, IMC, preocupacional, test de esfuerzo, escuela Calbuco) se revisan a mano y se omiten datos.'],['🧯','Equipos críticos','Compresor, buzo de emergencia, maleta de aire, filtros, aletas y Census deben verificarse con evidencia antes del zarpe.'],['📉','Sin trazabilidad','No hay alertas claras de velocidades de ascenso/descenso ni registro auditable antes, durante y después de la faena.']],
+  stack:['Kotlin','Jetpack Compose','Material 3','MVVM','Spring Boot','Swagger/OpenAPI','Retrofit','Room','DataStore','WorkManager','CameraX/fotos','JUnit + MockK','Compose UI Test','JaCoCo/Kover'],
+  pitch:'AquaCheck digitaliza el pre-chequeo de buzos y equipos para que ninguna faena salga con un incumplimiento crítico.',
+  problemShort:'Explicar el problema: pre-chequeos manuales con omisiones y sin trazabilidad de la faena de buceo.',
+  name:'AquaCheck',
+  demo:['Login con usuario supervisor y otro perfil de prueba.','Crear un pre-chequeo y mostrar el semáforo Verde / Amarillo / Rojo (edad, IMC, preocupacional, puntaje Calbuco, encuesta, test de esfuerzo).','Bloqueo: buzo de 46 años sin test de esfuerzo vigente, o compresor / buzo de emergencia en «No cumple» → semáforo rojo, motivo explícito y cierre deshabilitado.','Fotos obligatorias (maleta de aire, filtros de compresor, aletas y Census) vinculadas al ID de faena + comparación con foto de línea base.','Bitácora post-inmersión: alerta al jefe de centro si descenso > 24 m/min o ascenso > 9 m/min.'],
+  demoChecks:['El supervisor NO puede aprobar con un ítem crítico «No cumple».','Bloqueo por foto faltante y comparación con línea base.','Alertas 24 / 9 m/min visibles.'],
+  entities:'buzo, faena, checklist, equipo, evidencia y bitácora',
+  backendExtra:'Demostrar que los bloqueos también se validan en Spring Boot (no solo en la app).',
+  apiName:'meteorología marítima (información contextual)',
+  api:['Mostrar el consumo Retrofit de un servicio público pertinente (p. ej. meteorología marítima).','Explicar manejo de respuestas y errores.','Dejar claro que es información de contexto: nunca autoriza una faena.','Diferenciar API externa vs. microservicio propio.'],
+  offline:['Desactivar internet en el teléfono.','Completar y guardar un pre-chequeo en Room → estado «Pendiente de sincronizar».','Un registro pendiente NUNCA equivale a una aprobación.','Reconectar: WorkManager envía la cola a Spring Boot sin duplicados (ID de operación).'],
+  tests:'semáforo verde/amarillo/rojo, mayor de 45 sin test, «No cumple», foto faltante, límites 24/9 m/min, offline y reintentos',
+  mod:'agregar al checklist «observación de encuesta preventiva» o una nueva regla académica de validación'},
+ '03D':{subject:'movil',name:'Proyecto Lince',client:'Southbound',sector:'Turismo · transfers, servicios guiados y excursiones (SCL · PUX · PUQ)',
+  c:'#f59e0b',c2:'#ef4444',glow:'245,158,11',art:'geo',
+  tagline:'Asignaciones, disponibilidad y check-in/check-out geolocalizado con geocercas para guías y transportistas.',
+  problem:[['🗂️','Coordinación manual','Los servicios confirmados salen del ERP a una planilla y coordinación asigna guías y transportistas uno a uno en 3 oficinas.'],['📍','¿Llegó a tiempo?','No hay evidencia de que el guía o driver llegó al hotel al menos 15 minutos antes del pickup ni dentro de la zona correcta.'],['📅','Disponibilidad','Guías y transportistas no tienen un canal para bloquear días ni confirmar/rechazar servicios con trazabilidad.']],
+  stack:['Kotlin','Jetpack Compose','Material 3','ES / EN','MVVM','Lince API (Retrofit)','Spring Boot + JWT','Swagger/OpenAPI','Room','DataStore','WorkManager','Geolocalización / Haversine','JUnit + MockK','Compose UI Test'],
+  pitch:'Lince permite a guías y transportistas ver sus servicios, confirmar su llegada con geocerca y a coordinación saber en tiempo real qué pasa.',
+  problemShort:'Explicar el problema: asignación manual en planilla y sin verificación de llegada puntual al pickup.',
+  name:'Lince',
+  demo:['Cambiar idioma español ↔ inglés (selector persistente).','Login de guía/transportista y de coordinación (el pasajero no inicia sesión).','Vista «Hoy», calendario, detalle de reserva y filtros por fecha, tipo y estado (TRANSFER, GUIDED_SERVICE, EXCURSION).','Check-in dentro de la geocerca de 150 m y ≥ 15 min antes del pickup: mostrar distancia, radio y precisión GPS. Mostrar rechazo fuera de radio o tardío → incidencia.','Check-out en dropoff con hora y ubicación; panel de coordinación con hitos y última posición (sin rastreo 24/7).','Disponibilidad: bloquear un día con 7 días de anticipación y nunca sobre un servicio asignado.'],
+  demoChecks:['Check-in válido y rechazo (fuera de radio o tarde).','Interfaz en español e inglés.','Bloqueo de disponibilidad respeta 7 días y servicios asignados.'],
+  entities:'usuarios académicos, geocercas, check-in/check-out, incidencias, disponibilidad y confirmaciones',
+  backendExtra:'Mostrar que Spring Boot vuelve a verificar distancia, horario y vínculo usuario-servicio (JWT/roles).',
+  apiName:'Lince API de Southbound (solo lectura)',
+  api:['GET /api/v1/servicios y detalle por ID, más guías, transportistas, catálogos o resumen vía Retrofit.','Explicar header X-API-Key (cargada desde configuración local, ⚠️ nunca mostrar la clave), data/meta y paginación.','Interpretar estados SrvStatus/BkgStatus (CF, RQ, WL, XX) y StatusPL (CF, RQ, DL, CX, null).','Manejo de errores 400/401 con requestId.','La API del cliente es de solo lectura: los check-ins se guardan en el backend propio.'],
+  offline:['Desconectar internet.','Registrar un check-in pendiente en Room.','Reconectar: WorkManager sincroniza con idempotencia (sin doble registro).','Mostrar confirmación del backend y estado de sincronización.'],
+  tests:'geocerca dentro/fuera, regla de 15 min, roles, estados de servicio y errores de Retrofit',
+  mod:'cambiar el radio de 150 a 100 m, tolerancia de puntualidad configurable, motivo obligatorio de incidencia o campo «precisión del GPS»'},
+ '04V':{subject:'movil',name:'AquaSample',client:'ALDEMAR SpA',sector:'Servicios acuícolas · monitoreo mitilicultor (choritos)',
+  c:'#10b981',c2:'#06b6d4',glow:'16,185,129',art:'mussel',
+  tagline:'Registro, conteo asistido y trazabilidad de muestras de choritos por centro, tren, línea y fecha.',
+  problem:[['✍️','Conteo manual','El operador cuenta individuos y registra datos a mano: genera diferencias de conteo y registros incompletos.'],['🧩','Información dispersa','Planillas, fotos y notas quedan separadas; cuesta seguir una misma línea de cultivo en el tiempo.'],['📊','Sin reportes','Comparar fechas o sectores y entregar informes validados toma tiempo y no es auditable.']],
+  stack:['Kotlin','Jetpack Compose','Material 3','MVVM','CameraX','Coil','Telephoto','Spring Boot','Swagger/OpenAPI','Retrofit','Open-Meteo Marine','Room','WorkManager','Vico (gráficos)','PDF / XLSX','JUnit + MockK'],
+  pitch:'AquaSample convierte el conteo de choritos en un registro fotográfico verificable, con historial y reportes por línea de cultivo.',
+  problemShort:'Explicar el problema: conteo manual de choritos e información dispersa entre planillas, fotos y notas.',
+  name:'AquaSample',
+  demo:['Login por rol: operador registra, supervisor observa/valida, analista consulta.','Nueva muestra ficticia: centro, tren, línea, tramo (cm), fecha/hora y operador.','Capturar foto con CameraX, ampliarla con Telephoto, marcar individuos, deshacer y corregir el total.','Supervisor valida; analista filtra historial, compara períodos de una misma línea y revisa el dashboard.','Exportar un reporte PDF o Excel (.xlsx). Mostrar calidad visual: paleta marina, iconos y animaciones.'],
+  demoChecks:['Foto vinculada al ID de la muestra.','Conteo asistido con marcas y corrección manual.','Dashboard y exportación PDF/XLSX funcionando.'],
+  entities:'muestra, foto/metadatos, centro, tren, línea, estado de revisión y reporte',
+  backendExtra:'',
+  apiName:'Open-Meteo Marine (variables marinas referenciales)',
+  api:['Mostrar el consumo Retrofit de Open-Meteo Marine u otra API pertinente.','Indicar fecha, ubicación aproximada y carácter estimado del dato (no es medición del centro).','Explicar manejo de errores.','Diferenciar API externa vs. microservicio propio.'],
+  offline:['Apagar conectividad o detener el servidor.','Guardar muestra + foto en Room / almacenamiento privado → «Pendiente de sincronización».','Reconectar: WorkManager sincroniza automáticamente sin duplicados (ID de muestra).','Verificar la recepción en el backend.'],
+  tests:'validaciones del formulario, conteo, errores de API, guardado offline y sincronización',
+  mod:'agregar «peso de la muestra (g)» o «calibre promedio (mm)»'},
+ 'FS':{subject:'fullstack',name:'AquaChile Talento',client:'AquaChile · Reclutamiento y Selección',sector:'Recursos humanos · evaluación psicolaboral',
+  c:'#fb7185',c2:'#a78bfa',glow:'251,113,133',art:'jobs',
+  tagline:'MVP Full Stack que centraliza ofertas, postulaciones, CV y evaluaciones psicolaborales, con apoyo de IA.',
+  problem:[['📋','Procesos dispersos','Candidatos, ofertas, postulaciones y solicitudes de evaluación psicolaboral se gestionan en distintos lugares.'],['📄','CV sin orden','Los CV deben quedar en una carpeta privada por postulante, vinculados a su postulación y oferta.'],['🤖','Apoyo inteligente','La IA debe ayudar al analista (resúmenes, preguntas, puntuación orientativa) sin decidir contrataciones.']],
+  stack:['React','Bootstrap 5 / Tailwind','Spring Boot / Node.js (monolito)','Base de datos','REST + Swagger/OpenAPI','JWT','Almacenamiento privado de CV','Modelo de IA','Vitest/Jest + RTL + user-event','Cobertura ≥ 85% front y back','Despliegue (Render/Railway/AWS…)']}
+};
+
+SECTIONS.FS.flow = [
+  {t:'00:00 – 01:00',m:1,title:'Apertura: problema y arquitectura',say:'“Somos el equipo ___. Construimos para AquaChile una plataforma que centraliza el reclutamiento y la evaluación psicolaboral.”',
+   show:['Presentar integrantes y qué parte construyó cada uno.','Problema de AquaChile en lenguaje de negocio.','Diagrama de arquitectura: React → API REST (monolito) → BD + almacenamiento de CV + IA.','Modelo de datos: ofertas, postulantes, postulaciones, solicitudes, responsables y estados.'],
+   rub:['IE 3.1.2 · 10%'],checks:['Arquitectura y modelo de datos explicados con decisiones técnicas.']},
+  {t:'01:00 – 03:00',m:2,title:'Portal público: buscar y postular',say:'“Así lo vería un postulante, sin iniciar sesión.”',
+   show:['Listado de ofertas publicadas, búsqueda y filtro por categoría.','Detalle de una oferta: cargo, ubicación, modalidad, cupos, funciones, requisitos, beneficios y sueldo.','Botón «Postular» → formulario validado (mostrar un error de validación).','Adjuntar CV de prueba (validación de tipo/tamaño) y confirmar.','Se crea automáticamente la carpeta del postulante (nombre + ID único) con su CV.'],
+   rub:['IE 3.2.4 · 12%'],checks:['Postulación completa con CV almacenado de forma persistente y privada.']},
+  {t:'03:00 – 05:00',m:2,title:'Panel interno: gestión y evaluación',say:'“Ahora entramos como analista de reclutamiento.”',
+   show:['Login (JWT) y cierre de sesión.','Crear/editar/publicar/despublicar una oferta.','Consultar la postulación recién creada y descargar su CV.','Crear solicitud de evaluación psicolaboral, asociar cargo y responsable, cambiar estado Pendiente → En proceso → Finalizada.','Listados, filtros y dashboard.'],
+   rub:['IE 3.2.4 · 12%'],checks:['Flujo interno completo sobre datos persistentes (sin arreglos temporales).','Estados de la evaluación cambian y se reflejan en el dashboard.']},
+  {t:'05:00 – 06:30',m:1.5,title:'API REST, Swagger y JWT',say:'“Esta es la API que sostiene todo, y así la protegemos.”',
+   show:['Abrir Swagger/OpenAPI y ejecutar un CRUD.','Endpoint protegido sin token → 401/403; con token → 200.','Una validación que devuelve 400 con mensaje coherente.','Mostrar que ocultar un botón no basta: la API también restringe.'],
+   rub:['IE 3.2.3 + 3.3.4 · 10%'],checks:['Demuestra 401/403 vs 200 con JWT.','Explica códigos de error y peticiones.']},
+  {t:'06:30 – 07:30',m:1,title:'Inteligencia artificial como apoyo',say:'“La IA ayuda al analista, pero la decisión siempre es humana.”',
+   show:['Demostrar la función de IA (resumen de CV, preguntas de entrevista o puntuación orientativa).','Mostrar criterios usados y advertencia de limitaciones.','Revisión humana obligatoria: la IA no contrata ni descarta.','Solo CV ficticios: no se envían datos reales a terceros.'],
+   rub:['EA3 · IA y pruebas · 8%'],checks:['IA funcional, integrada al proceso y con revisión humana.']},
+  {t:'07:30 – 08:30',m:1,title:'Pruebas y cobertura',say:'“Así garantizamos que todo funcione.”',
+   show:['Ejecutar pruebas del frontend (React Testing Library + user-event con Vitest/Jest).','Ejecutar pruebas del backend.','Mostrar cobertura ≥ 85% en frontend y ≥ 85% en backend por separado.','Escenarios: login/autorización, ofertas, postulación + CV, validaciones, estados.'],
+   rub:['EA3 · IA y pruebas · 8%'],checks:['Reportes de cobertura ≥ 85% en ambas capas.']},
+  {t:'08:30 – 09:30',m:1,title:'Despliegue y documentación',say:'“Esto es lo que AquaChile recibe para operar la solución.”',
+   show:['URL desplegada (o ejecución local justificando la limitación).','Manual de usuario con capturas y documento técnico (arquitectura, endpoints, JWT, variables de entorno, CV, IA).','Credenciales ficticias de prueba.'],
+   rub:['EA3 · Documentación · 6%'],checks:['Despliegue/reproducción clara y manuales útiles para el cliente.']},
+  {t:'09:30 – 10:00',m:0.5,title:'Aportes del equipo y cierre',say:'“Cada integrante muestra su aporte y cerramos.”',
+   show:['GitHub público: commits identificables por integrante.','Todos intervienen en igual medida durante la presentación.','Cierre de valor para el cliente.'],
+   rub:['EA3 · Individual · 14%'],checks:['Todos intervinieron con lenguaje técnico.','Aportes comprobables en GitHub.']},
+  {t:'Después de los 10 min',m:0,post:true,title:'Preguntas del cliente y del docente',say:'Preguntas técnicas individuales: la nota es individual.',
+   show:['Cualquier integrante puede ser consultado sobre cualquier parte del sistema.','Se evalúa dominio técnico, respuestas y aportes comprobables en GitHub.'],
+   rub:['Todos los indicadores'],checks:['Responde con autonomía y precisión.']}
+];
+
+/* ======================= UTILIDADES ======================= */
+const $ = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function fechaLarga(r){const [y,m,d]=r.fecha.split('-').map(Number);return `${r.dia} ${d} de ${MESES[m-1]}`}
+function toMin(t){const p=t.split(':').map(Number);return p[0]*60+p[1]+(p[2]||0)/60}
+function durTxt(r){return r.dur}
+function daysUntil(r){const [y,m,d]=r.fecha.split('-').map(Number);const t=new Date(y,m-1,d);const n=new Date(TODAY.getFullYear(),TODAY.getMonth(),TODAY.getDate());return Math.round((t-n)/864e5)}
+function untilTxt(r){const n=daysUntil(r);return n<0?'Ya presentó':n===0?'¡Hoy!':n===1?'Mañana':`En ${n} días`}
+function secLabel(k){return k==='FS'?'Sección Full Stack':'Sección '+k}
+function allRows(){const out=[];for(const k of Object.keys(SCHED)){for(const r of SCHED[k].rows)out.push({...r,sec:k})}return out.sort((a,b)=>(a.fecha+a.inicio.padStart(8,'0')).localeCompare(b.fecha+b.inicio.padStart(8,'0')))}
+function slotMin(k){const r=SCHED[k].rows[0];return Math.round(toMin(r.fin)-toMin(r.inicio))}
+function remainTxt(k){const r=SCHED[k].rows[0];const s=Math.round((toMin(r.fin)-toMin(r.inicio))*60)-PRESENT_MIN*60;const m=Math.floor(s/60),ss=s%60;return ss?`${m} min ${ss} s`:`${m} min`}
+
+/* ---------- descargas ---------- */
+function download(name,content,type){const b=new Blob([content],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function icsDT(f,t){const [h,m,s]=t.split(':');return f.replace(/-/g,'')+'T'+h.padStart(2,'0')+m+(s||'00')}
+function icsEvent(r){const S=SECTIONS[r.sec],sub=SUBJECTS[S.subject];
+  return ['BEGIN:VEVENT',`UID:ev3-${r.sec}-${r.n}@presentaciones`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').split('.')[0]}Z`,
+  `DTSTART:${icsDT(r.fecha,r.inicio)}`,`DTEND:${icsDT(r.fecha,r.fin)}`,
+  `SUMMARY:${icsEsc(`Presentación EV3 · ${S.name} · ${r.grupo}`)}`,
+  `DESCRIPTION:${icsEsc(`${sub.code} ${sub.name}\n${secLabel(r.sec)} · ${r.clase}\nGrupo N.º ${r.n}: ${r.grupo}\nBloque: ${r.inicio} – ${r.fin} (${r.dur})\nPresentación al cliente: ${PRESENT_MIN} minutos.\nLlega con anticipación: el horario es oficial.`)}`,
+  'BEGIN:VALARM','TRIGGER:-PT60M','ACTION:DISPLAY','DESCRIPTION:Presentación EV3 en 1 hora','END:VALARM',
+  'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana presentas EV3','END:VALARM','END:VEVENT'].join('\r\n')}
+function icsFile(rows){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Presentaciones EV3//ES','CALSCALE:GREGORIAN','X-WR-TIMEZONE:America/Santiago',...rows.map(icsEvent),'END:VCALENDAR'].join('\r\n')}
+function csvFile(rows){const h=['N.º','Grupo','Clase','Día','Fecha','Inicio','Término','Tiempo','Sección','Asignatura','Proyecto'];
+  const q=v=>'"'+String(v).replace(/"/g,'""')+'"';
+  return '\ufeff'+[h,...rows.map(r=>{const S=SECTIONS[r.sec];return [r.n,r.grupo,r.clase,r.dia,r.fecha,r.inicio,r.fin,r.dur,r.sec==='FS'?'Full Stack':r.sec,SUBJECTS[S.subject].code+' '+SUBJECTS[S.subject].name,S.name]})].map(l=>l.map(q).join(';')).join('\r\n')}
+function dlICS(sec,n){const rows=allRows().filter(r=>(!sec||r.sec===sec)&&(n==null||r.n===n));download(n!=null?`presentacion-${sec}-grupo-${n}.ics`:`horario-${sec||'todas'}.ics`,icsFile(rows),'text/calendar;charset=utf-8')}
+function dlCSV(sec){const rows=allRows().filter(r=>!sec||r.sec===sec);download(`horario-${sec||'todas-las-secciones'}.csv`,csvFile(rows),'text/csv;charset=utf-8')}
+const PDFS={'01D':'horarios/horario-01D-OftApp.pdf','02D':'horarios/horario-02D-AquaCheck.pdf','03D':'horarios/horario-03D-Lince.pdf','04V':'horarios/horario-04V-AquaSample.pdf','FS':'horarios/horario-FullStack-AquaChile.pdf'};
+
+/* ======================= ARTE TEMÁTICO (SVG animado) ======================= */
+function art(kind,big){
+  const S={eye:`<svg viewBox="0 0 420 420" width="100%" height="100%"><defs><radialGradient id="ir" cx="50%" cy="50%"><stop offset="0" stop-color="#0b1020"/><stop offset=".35" stop-color="#22d3ee"/><stop offset=".75" stop-color="#6366f1"/><stop offset="1" stop-color="#0b1020"/></radialGradient></defs>
+    <g class="spin" opacity=".35"><circle cx="210" cy="210" r="190" fill="none" stroke="#22d3ee" stroke-dasharray="2 10"/></g>
+    <g class="spinr" opacity=".25"><circle cx="210" cy="210" r="160" fill="none" stroke="#818cf8" stroke-dasharray="40 14"/></g>
+    <g class="lid"><path d="M40 210 Q210 70 380 210 Q210 350 40 210Z" fill="#0b1222" stroke="#22d3ee" stroke-width="2"/>
+    <circle cx="210" cy="210" r="78" fill="url(#ir)"/><g class="spin">${Array.from({length:24},(_,i)=>`<line x1="210" y1="148" x2="210" y2="168" stroke="#a5f3fc" stroke-opacity=".5" transform="rotate(${i*15} 210 210)"/>`).join('')}</g>
+    <circle class="pupil" cx="210" cy="210" r="30" fill="#020409"/><circle cx="228" cy="192" r="9" fill="#fff" opacity=".85"/></g>
+    <g class="eye-scan"><rect x="70" y="208" width="280" height="2" fill="#22d3ee" opacity=".9"/><rect x="70" y="190" width="280" height="38" fill="#22d3ee" opacity=".07"/></g>
+    <text x="210" y="388" text-anchor="middle" fill="#67e8f9" font-family="JetBrains Mono" font-size="12" letter-spacing="3">AA ≥ 4.5:1 · TALKBACK · 48dp</text></svg>`,
+  dive:`<svg viewBox="0 0 420 420" width="100%" height="100%"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c4a6e"/><stop offset="1" stop-color="#020617"/></linearGradient></defs>
+    <rect x="20" y="20" width="380" height="380" rx="40" fill="url(#sea)" opacity=".85"/>
+    ${Array.from({length:7},(_,i)=>`<line x1="40" y1="${60+i*48}" x2="70" y2="${60+i*48}" stroke="#7dd3fc" opacity=".5"/><text x="76" y="${64+i*48}" fill="#7dd3fc" font-family="JetBrains Mono" font-size="10" opacity=".6">${i*5}m</text>`).join('')}
+    ${Array.from({length:14},(_,i)=>`<circle class="bubble" cx="${120+((i*53)%220)}" cy="${400}" r="${3+(i%4)*2}" fill="none" stroke="#bae6fd" style="animation-duration:${4+(i%5)}s;animation-delay:${(i*0.6)%5}s"/>`).join('')}
+    <g transform="translate(300 120)"><rect x="-34" y="-10" width="68" height="190" rx="34" fill="#0b1222" stroke="#334155"/>
+    <circle class="light" cx="0" cy="30" r="22" fill="#ef4444" color="#ef4444"/><circle class="light y" cx="0" cy="85" r="22" fill="#fbbf24" color="#fbbf24"/><circle class="light g" cx="0" cy="140" r="22" fill="#22c55e" color="#22c55e"/></g>
+    <g class="floatc"><text x="120" y="230" fill="#fff" font-family="Space Grotesk" font-size="26" font-weight="700">↓ 24 m/min</text><text x="120" y="262" fill="#fdba74" font-family="Space Grotesk" font-size="26" font-weight="700">↑ 9 m/min</text></g></svg>`,
+  geo:`<svg viewBox="0 0 420 420" width="100%" height="100%"><defs><pattern id="gp" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#f59e0b" stroke-opacity=".12"/></pattern><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#f59e0b" stop-opacity="0"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".45"/></linearGradient></defs>
+    <rect x="10" y="10" width="400" height="400" rx="40" fill="url(#gp)"/>
+    <path class="dash" d="M40 360 C120 300 90 220 180 230 S 260 160 210 210" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <circle cx="210" cy="210" r="120" fill="#f59e0b" fill-opacity=".05" stroke="#f59e0b" stroke-dasharray="4 6"/>
+    <circle class="ring" cx="210" cy="210" r="80" fill="none" stroke="#f59e0b" stroke-width="2"/><circle class="ring b" cx="210" cy="210" r="80" fill="none" stroke="#f59e0b" stroke-width="2"/><circle class="ring c" cx="210" cy="210" r="80" fill="none" stroke="#f59e0b" stroke-width="2"/>
+    <path class="sweep" d="M210 210 L330 210 A120 120 0 0 0 295 125 Z" fill="url(#sw)"/>
+    <g class="pin"><path d="M210 214 C190 186 186 176 186 166 a24 24 0 0 1 48 0 c0 10 -4 20 -24 48Z" fill="#ef4444"/><circle cx="210" cy="166" r="9" fill="#fff"/></g>
+    <text x="232" y="250" fill="#fde68a" font-family="JetBrains Mono" font-size="13">r = 150 m</text>
+    <text x="40" y="52" fill="#fde68a" font-family="JetBrains Mono" font-size="12" opacity=".8">PICKUP −15 min · CHECK-IN ✓</text></svg>`,
+  mussel:`<svg viewBox="0 0 420 420" width="100%" height="100%"><defs><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#064e3b"/><stop offset="1" stop-color="#020617"/></linearGradient></defs>
+    <rect x="20" y="20" width="380" height="380" rx="40" fill="url(#ms)" opacity=".8"/>
+    <g class="wave"><path d="M0 110 Q 50 95 100 110 T 200 110 T 300 110 T 400 110 T 500 110" fill="none" stroke="#6ee7b7" stroke-width="2" opacity=".6"/></g>
+    <line x1="40" y1="118" x2="380" y2="118" stroke="#a7f3d0" stroke-width="2"/>
+    ${[90,210,330].map((x,i)=>`<g class="buoy" style="animation-delay:${i*.5}s"><circle cx="${x}" cy="106" r="12" fill="#f97316"/></g><line x1="${x}" y1="118" x2="${x}" y2="${360-i*20}" stroke="#a7f3d0" stroke-dasharray="3 4"/>`).join('')}
+    ${Array.from({length:18},(_,i)=>{const x=[90,210,330][i%3]+((i*7)%2?10:-10),y=150+Math.floor(i/3)*32;return `<ellipse cx="${x}" cy="${y}" rx="9" ry="15" fill="#0f172a" stroke="#34d399" transform="rotate(${(i%2?25:-25)} ${x} ${y})"/><circle class="mark" cx="${x}" cy="${y}" r="5" fill="#fbbf24" style="animation-delay:${i*.22}s"/>`}).join('')}
+    <g class="floatc"><rect x="250" y="40" width="140" height="44" rx="12" fill="#022c22" stroke="#34d399"/><text x="320" y="68" text-anchor="middle" fill="#6ee7b7" font-family="JetBrains Mono" font-size="14" font-weight="700">CONTEO: <tspan id="cnt">18</tspan></text></g></svg>`,
+  jobs:`<svg viewBox="0 0 420 420" width="100%" height="100%">
+    <g class="spinr" opacity=".25"><circle cx="210" cy="210" r="185" fill="none" stroke="#fb7185" stroke-dasharray="3 9"/></g>
+    ${[[60,70,0],[200,40,1.2],[110,200,.6],[250,180,1.8],[150,310,2.4]].map(([x,y,d],i)=>`<g class="floatc" style="animation-delay:${d}s"><rect x="${x}" y="${y}" width="150" height="80" rx="14" fill="#140d1c" stroke="${i%2?'#a78bfa':'#fb7185'}"/><rect x="${x+14}" y="${y+16}" width="28" height="28" rx="8" fill="${i%2?'#a78bfa':'#fb7185'}" opacity=".85"/><rect x="${x+52}" y="${y+18}" width="80" height="8" rx="4" fill="#e2e8f0" opacity=".8"/><rect x="${x+52}" y="${y+34}" width="54" height="6" rx="3" fill="#94a3b8" opacity=".6"/><rect x="${x+14}" y="${y+56}" width="${50+i*12}" height="8" rx="4" fill="${i%2?'#a78bfa':'#fb7185'}" opacity=".5"/></g>`).join('')}
+    ${[[340,90],[60,180],[350,320]].map(([x,y],i)=>`<path class="spark" style="animation-delay:${i*.7}s" d="M${x} ${y-14} L${x+4} ${y-4} L${x+14} ${y} L${x+4} ${y+4} L${x} ${y+14} L${x-4} ${y+4} L${x-14} ${y} L${x-4} ${y-4}Z" fill="#fde68a"/>`).join('')}
+    <text x="210" y="408" text-anchor="middle" fill="#fda4af" font-family="JetBrains Mono" font-size="12" letter-spacing="3">JWT · REST · IA + REVISIÓN HUMANA</text></svg>`};
+  return S[kind]||'';
+}
+
+/* ======================= VISTAS ======================= */
+function setTheme(c,c2,glow){const r=document.documentElement.style;r.setProperty('--accent',c);r.setProperty('--accent2',c2);r.setProperty('--glow',glow);fx.color=glow}
+function resetTheme(){setTheme('#7c9cff','#a78bfa','124,156,255')}
+
+function viewHome(){
+  resetTheme();
+  const rows=allRows();
+  return `
+  <section class="hero">
+    <div class="eyebrow rv">Evaluación Parcial 3 · Presentación al cliente</div>
+    <h1 class="rv" style="margin-top:14px">Presenta tu app al cliente <span class="grad">como un equipo profesional.</span></h1>
+    <p class="lead rv">Todo lo que necesitas para tu presentación: <b>cuándo presentas</b>, <b>qué entregar en AVA</b>, <b>cómo estructurar tus ${PRESENT_MIN} minutos</b> y <b>cómo te evaluarán</b> según la rúbrica.</p>
+    <div class="chiprow rv"><a class="btn pri" href="#/calendario">🗓 Ver calendario de presentaciones</a><a class="btn" href="#buscar">🔎 Buscar mi grupo</a></div>
+    <div class="typing rv"><span id="typed"></span><span class="cur"></span></div>
+    <div class="stats rv">
+      <div class="stat"><b data-count="${PRESENT_MIN}">0</b><span>minutos de presentación al cliente</span></div>
+      <div class="stat"><b data-count="5">0</b><span>secciones · 2 asignaturas</span></div>
+      <div class="stat"><b data-count="${rows.length}">0</b><span>grupos con horario asignado</span></div>
+      <div class="stat"><b>+0,2</b><span>décimas por video bonus</span></div>
+    </div>
+  </section>
+
+  <section class="blk" id="buscar">
+    <div class="blk-h rv"><div><div class="eyebrow">¿Cuándo presento?</div><h2>Busca tu grupo</h2><p>Escribe el nombre de tu grupo o de un integrante.</p></div></div>
+    <div class="search rv"><span>🔎</span><input id="q" type="text" placeholder="Ej: Los codigines, Smiling Friends, Patagonia-Dev…" autocomplete="off"></div>
+    <div class="results" id="qres"></div>
+  </section>
+
+  <section class="blk">
+    <div class="blk-h rv"><div><div class="eyebrow">Paso 1</div><h2>Elige tu asignatura</h2></div></div>
+    <div class="grid g2">
+      ${Object.entries(SUBJECTS).map(([k,s])=>`
+      <a class="card subj rv" href="#/${k}">
+        <div class="deco">${art(k==='movil'?'geo':'jobs')}</div>
+        <span class="pill acc">${s.code}</span>
+        <h3>${s.icon} ${s.name}</h3>
+        <p>${s.desc}</p>
+        <div class="chiprow">${s.sections.map(x=>`<span class="pill" style="border-color:${SECTIONS[x].c}66;color:${SECTIONS[x].c}">${x==='FS'?'Sección única':x} · ${SECTIONS[x].name}</span>`).join('')}</div>
+        <span class="go">Entrar →</span>
+      </a>`).join('')}
+    </div>
+  </section>
+
+  <section class="blk">
+    <div class="blk-h rv"><div><div class="eyebrow">Lo esencial</div><h2>Reglas para todos los equipos</h2></div></div>
+    <div class="grid g3">
+      <div class="card rv"><h4>⏱ ${PRESENT_MIN} minutos al cliente</h4><p style="color:var(--muted);margin:8px 0 0">Cada grupo presenta ${PRESENT_MIN} minutos. El tiempo restante de su bloque se usa para preguntas y, en Móviles, la modificación en vivo.</p></div>
+      <div class="card rv"><h4>📲 Móviles: desde el teléfono</h4><p style="color:var(--muted);margin:8px 0 0">Se presenta desde un teléfono Android físico con la APK release firmada instalada y la pantalla proyectada.</p></div>
+      <div class="card rv"><h4>🎬 Bonus video: +0,2</h4><p style="color:var(--muted);margin:8px 0 0">Video MP4 de máximo 5 minutos y 50 MB. Los equipos que lo entreguen suman 2 décimas a su nota.</p></div>
+    </div>
+  </section>`;
+}
+
+function viewSubject(k){
+  const s=SUBJECTS[k]; resetTheme();
+  return `
+  <div class="crumbs rv"><a href="#/">Inicio</a> / <span>${s.short}</span></div>
+  <section class="hero" style="padding-top:20px">
+    <span class="pill acc rv">${s.code}</span>
+    <h1 class="rv" style="margin-top:14px">${s.icon} ${s.name}</h1>
+    <p class="lead rv">${s.desc} Elige tu sección para ver el horario, el flujo de presentación y la rúbrica de tu proyecto.</p>
+  </section>
+  <div class="grid ${s.sections.length>1?'g2':'g2'}">
+  ${s.sections.map(x=>{const S=SECTIONS[x],sc=SCHED[x];const d=[...new Set(sc.rows.map(r=>fechaLarga(r)))];return `
+    <a class="card sec rv" href="#/${k}/${x}" style="--c:${S.c}">
+      <div class="art">${art(S.art)}</div>
+      <div class="body">
+        <span class="pill" style="color:${S.c};border-color:${S.c}66">${x==='FS'?'Sección única':'Sección '+x}</span>
+        <h3>${S.name}</h3><p>${S.client} · ${S.tagline}</p>
+        <div class="meta"><span class="pill">👥 ${sc.rows.length} grupos</span>${d.map(t=>`<span class="pill">🗓 ${t}</span>`).join('')}</div>
+      </div>
+    </a>`}).join('')}
+  </div>`;
+}
+
+function deliverables(k){
+  const S=SECTIONS[k],mob=S.subject==='movil';
+  return `<div class="grid g3">
+    ${mob?`<div class="card rv"><div class="eyebrow">Entrega AVA · 1</div><h3 style="margin:8px 0">📦 APK release firmada</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px"><li>Archivo <span class="kbd">.apk</span> release, firmado e instalable.</li><li>Versionado (versionCode / versionName).</li><li>Es la misma APK que instalarán en el teléfono para presentar.</li><li>⚠️ Nunca subir el <span class="kbd">.jks</span> ni contraseñas.</li></ul></div>`:''}
+    <div class="card rv"><div class="eyebrow">Entrega AVA · ${mob?2:1}</div><h3 style="margin:8px 0">🐙 Repositorio GitHub</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px">
+      ${mob?`<li>Enlace a GitHub <b>público</b> con app Android + backend Spring Boot.</li><li>README: integrantes, problemática, arquitectura, endpoints, URL Swagger, pasos de instalación de la APK.</li><li>Evidencia de pruebas y cobertura, commits de todos y Trello.</li>`:
+      `<li>Enlace público a GitHub del frontend y backend (o monorepo con carpetas separadas).</li><li>Historial de commits con la participación de cada integrante.</li><li>Manual de usuario, documento técnico e informe de pruebas (≥ 85% front y back).</li>`}
+      <li>Sin secretos: API keys, contraseñas o credenciales fuera del repositorio.</li></ul></div>
+    <div class="card rv" style="border-color:color-mix(in srgb,var(--accent) 50%,transparent)"><div class="eyebrow">Opcional · Bonus</div><h3 style="margin:8px 0">🎬 Video de ${'5'} minutos</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px"><li>Formato <span class="kbd">.mp4</span>.</li><li>Duración máxima <b>5 minutos</b>.</li><li>Peso máximo <b>50 MB</b>.</li><li>Premio: <b style="color:var(--text)">+2 décimas (0,2)</b> en la nota del equipo.</li></ul><a class="btn sm" href="#video-${k}" style="margin-top:10px">Verificar mi video →</a></div>
+  </div>
+  <div class="alert warn rv" style="margin-top:16px"><span class="ic">⚠️</span><div><b>Plazos y reglas de la entrega</b><p>${mob?'Entrega en AVA dentro del plazo publicado y enlace del repositorio enviado <b>antes</b> de la presentación. ':''}Si se detectan cambios en el repositorio después de la fecha límite se asigna 1.0 (según la pauta). Use solo datos ficticios/sintéticos.</p></div></div>`;
+}
+
+function videoChecker(k){
+  return `<div class="card rv" id="video-${k}">
+    <div class="grid g2" style="align-items:center">
+      <div><div class="eyebrow">Herramienta</div><h3 style="margin:8px 0">Verifica tu video antes de subirlo</h3><p style="color:var(--muted);margin:0 0 12px;font-size:14px">Selecciona tu archivo: se revisa <b>en tu propio navegador</b> (no se sube a ningún lado) que sea MP4, dure ≤ 5:00 y pese ≤ 50 MB.</p>
+      <p style="color:var(--dim);font-size:13px;margin:0">💡 Si pesa más de 50 MB, comprímelo con HandBrake (preset «Fast 720p30») o exporta a 720p.</p></div>
+      <div><label class="drop" id="drop-${k}"><input type="file" accept="video/mp4,.mp4" hidden id="vf-${k}"><div style="font-size:30px">🎬</div><b>Toca o arrastra tu video aquí</b><div style="color:var(--muted);font-size:13px">.mp4 · máx. 5 min · máx. 50 MB</div></label><div class="vres" id="vr-${k}"></div></div>
+    </div></div>`;
+}
+
+function scheduleBlock(k){
+  const sc=SCHED[k];let last='';
+  const rows=sc.rows.map(r=>{const h=fechaLarga(r)!==last?`<tr class="day-h"><td colspan="6">${fechaLarga(r)} · ${r.clase}</td></tr>`:'';last=fechaLarga(r);
+    return `${h}<tr data-n="${r.n}"><td class="n">${String(r.n).padStart(2,'0')}</td><td class="g">${esc(r.grupo)}</td><td class="t">${r.inicio} – ${r.fin}</td><td class="hide-m" style="color:var(--muted)">${r.dur}</td><td class="hide-m" style="color:var(--muted);font-size:13px">${untilTxt(r)}</td><td style="text-align:right"><button class="btn sm" onclick="dlICS('${k}',${r.n})" title="Agregar a mi calendario">📅 .ics</button></td></tr>`}).join('');
+  return `
+  <div class="card rv" style="margin-bottom:16px"><div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+    <div class="mono" style="font-size:13px;color:var(--muted)">${esc(sc.head)}</div>
+    <div class="chiprow"><a class="btn sm pri" href="${PDFS[k]}" download>⬇ PDF oficial</a><button class="btn sm" onclick="dlCSV('${k}')">⬇ Excel (.csv)</button><button class="btn sm" onclick="dlICS('${k}')">📅 Calendario (.ics)</button><a class="btn sm" href="#/calendario?s=${k}">🗓 Ver en calendario</a></div>
+  </div></div>
+  <div class="search rv" style="margin-bottom:12px"><span>🔎</span><input type="text" placeholder="Busca tu grupo en esta sección…" oninput="hlRows(this.value)"></div>
+  <div class="rub-wrap rv"><table class="sched"><thead><tr><th>N.º</th><th>Grupo</th><th>Bloque</th><th class="hide-m">Tiempo</th><th class="hide-m">Cuándo</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+  <div class="alert bad rv" style="margin-top:16px"><span class="ic">⏰</span><div><b>Tu horario es obligatorio</b><p>El orden fue sorteado al azar (Fisher-Yates) y todos los grupos tienen el mismo tiempo. Llega <b>al menos 15 minutos antes</b> con todo funcionando${SECTIONS[k].subject==='movil'?' (teléfono cargado, APK instalada, backend corriendo, Swagger abierto)':' (frontend, backend y Swagger listos)'}. Ante cualquier duda, prevalece el <b>PDF oficial</b>.</p></div></div>`;
+}
+
+function flowBlock(k){
+  const S=SECTIONS[k];const flow=S.flow||mobileFlow(S);
+  const slot=slotMin(k);
+  const bar=flow.map((f,i)=>{const w=f.post?Math.max(slot-PRESENT_MIN,2):f.m;const op=.55+.45*(i/flow.length);return `<div class="${f.post?'post':''}" style="flex:${w};background:color-mix(in srgb,var(--accent) ${Math.round(op*100)}%,var(--accent2))" onclick="document.getElementById('st-${i}').scrollIntoView({behavior:'smooth',block:'center'})" title="${esc(f.title)}">${f.post?'+'+remainTxt(k):f.m>=1?f.m+"'":''}</div>`}).join('');
+  const saved=teacherState(k);
+  return `
+  <div class="rv"><div class="tl-bar">${bar}</div></div>
+  <div class="grid g3 rv" style="margin-bottom:24px">
+    <div class="kpi"><b>${PRESENT_MIN} min</b><span>presentación al cliente</span></div>
+    <div class="kpi"><b>${esc(SCHED[k].rows[0].dur)}</b><span>bloque total por grupo</span></div>
+    <div class="kpi"><b>${remainTxt(k)}</b><span>preguntas${S.subject==='movil'?' + modificación en vivo':''}</span></div>
+  </div>
+  <div class="flow">
+  ${flow.map((f,i)=>`
+    <div class="step rv ${f.post?'post':''}" id="st-${i}"><div class="dot">${f.post?'+':i+1}</div><div class="card">
+      <div class="hd"><h3>${esc(f.title)}</h3><span class="time">${f.t}</span></div>
+      <div class="say">${esc(f.say)}</div>
+      <div class="cols"><div><h5>Qué mostrar al cliente</h5><ul>${f.show.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div><h5>Evidencia para la rúbrica</h5><div class="rub-ref">${f.rub.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div></div>
+      <div class="checks"><h5>✔ Checklist docente</h5>${f.checks.map((c,j)=>`<label><input type="checkbox" data-ck="${i}-${j}" ${saved.ck&&saved.ck[`${i}-${j}`]?'checked':''} onchange="saveCk('${k}',this)"> ${esc(c)}</label>`).join('')}</div>
+    </div></div>`).join('')}
+  </div>`;
+}
+
+function rubricBlock(k){
+  const S=SECTIONS[k],mob=S.subject==='movil',R=mob?MOBILE_RUBRIC:FS_RUBRIC,E=mob?MOBILE_ENCARGO:FS_ENCARGO;
+  const tot=R.reduce((a,b)=>a+b.w,0);const saved=teacherState(k);
+  return `
+  <h3 class="rv" style="margin-bottom:6px">Rúbrica de la presentación ${mob?'(defensa · 24% de la asignatura, nota individual)':'(Situación evaluativa 2 · 60% de la EV3, nota individual)'}</h3>
+  <p class="rv" style="color:var(--muted);margin:0 0 16px;font-size:14px">${mob?'Niveles: Muy buen desempeño 100% · Aceptable 60% · No logrado 0%.':'Niveles: Muy bueno 100% · Bueno 80% · Aceptable 60% · Incipiente 30% · No logrado 0%.'} ${mob?'':'Ponderaciones sobre el 60% de la presentación.'}</p>
+  <div class="rub-wrap rv"><table class="rub"><thead><tr><th>Indicador</th><th>Qué se espera para el máximo nivel</th><th style="text-align:right">Peso</th></tr></thead><tbody>
+  ${R.map((r,i)=>`<tr><td><b class="mono" style="color:var(--accent);font-size:12px">${r.id}</b><br><b>${esc(r.t)}</b><div class="wbar"><i data-w="${r.w/tot*100}"></i></div>
+    <div class="lvls" data-i="${i}">${r.lv.map(l=>`<button data-v="${l[0]}" class="${saved.lv&&saved.lv[i]===l[0]?'on':''}" onclick="setLv('${k}',${i},${l[0]},this)">${l[0]}%</button>`).join('')}</div></td>
+    <td>${esc(r.d)}${r.lv.map(l=>`<span class="lv"><b>${l[0]}% · ${l[1]}:</b> ${esc(l[2])}</span>`).join('')}</td><td class="w">${r.w}%</td></tr>`).join('')}
+  </tbody></table></div>
+  ${mob?`<div class="alert bad rv" style="margin-top:16px"><span class="ic">🛑</span><div><b>Si la app no se ejecuta, no se puede evaluar lo que sigue</b><p>Según la pauta, si el proyecto no se ejecuta correctamente, los ítems posteriores al error se califican con puntaje cero. Aunque el trabajo es grupal, <b>la nota es individual</b>: cada integrante debe poder explicar y modificar el código. No se permite IA ni ayuda externa durante la defensa.</p></div></div>`:
+  `<div class="alert bad rv" style="margin-top:16px"><span class="ic">🛑</span><div><b>La nota es individual</b><p>Todos los integrantes deben intervenir en igual medida con lenguaje técnico. Se consideran el dominio demostrado, las respuestas a preguntas y los aportes comprobables en GitHub.</p></div></div>`}
+  <h3 class="rv" style="margin:34px 0 6px">Rúbrica de la entrega ${mob?'(encargo EA4 · 6%)':'(Situación evaluativa 1 · 40% de la EV3)'}</h3>
+  <p class="rv" style="color:var(--muted);margin:0 0 16px;font-size:14px">Lo que se revisa en lo entregado en AVA. Tu presentación debe <b>evidenciar</b> cada uno de estos puntos.</p>
+  <div class="grid g2">${E.map(e=>`<div class="card rv" style="padding:14px 16px;display:flex;gap:14px;align-items:center"><b style="font:700 22px var(--head);color:var(--accent);min-width:54px">${e[2]}%</b><div><span class="mono" style="font-size:11px;color:var(--dim)">${e[0]}</span><div style="font-size:14px">${esc(e[1])}</div></div></div>`).join('')}</div>`;
+}
+
+function teacherBlock(k){
+  const S=SECTIONS[k],saved=teacherState(k);
+  return `<div class="tpanel"><div class="card rv" style="border-color:var(--accent)">
+    <div class="eyebrow">Modo docente</div><h3 style="margin:8px 0 14px">Evaluación en vivo</h3>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px">
+      <select id="tgroup" onchange="switchGroup('${k}',this.value)">${SCHED[k].rows.map(r=>`<option value="${r.n}" ${saved.n==r.n?'selected':''}>N.º ${r.n} · ${esc(r.grupo)} · ${r.inicio}</option>`).join('')}</select>
+      <label class="toggle" style="font-weight:500"><input type="checkbox" id="tbonus" ${saved.bonus?'checked':''} onchange="saveBonus('${k}',this.checked)"> Entregó video bonus (+0,2)</label>
+      <button class="btn sm" onclick="window.print()">🖨 Imprimir / PDF</button>
+      <button class="btn sm" onclick="resetEval('${k}')">↺ Limpiar</button>
+    </div>
+    <div class="score"><div class="kpi"><b id="sc-pct">—</b><span>% logro presentación</span></div><div class="kpi"><b id="sc-nota">—</b><span>nota referencial (60%)</span></div><div class="kpi"><b id="sc-final">—</b><span>con bonus video</span></div><div class="kpi"><b id="sc-ck">—</b><span>checks del flujo</span></div></div>
+    <textarea id="tnotes" placeholder="Observaciones / retroalimentación para el grupo…" oninput="saveNotes('${k}',this.value)" style="margin-top:14px">${esc(saved.notes||'')}</textarea>
+    <p style="color:var(--dim);font-size:12px;margin:8px 0 0">Selecciona el nivel de cada indicador en la rúbrica (abajo) y marca los checks del flujo. Se guarda solo en este navegador. Nota referencial con escala al 60% de exigencia; la nota oficial es la que se registra en el sistema institucional.</p>
+  </div></div>`;
+}
+
+function viewSection(sub,k){
+  const S=SECTIONS[k],sc=SCHED[k];if(!S||S.subject!==sub)return viewNotFound();
+  setTheme(S.c,S.c2,S.glow);
+  const days=[...new Set(sc.rows.map(r=>fechaLarga(r)))];
+  return `
+  <div class="crumbs rv"><a href="#/">Inicio</a> / <a href="#/${sub}">${SUBJECTS[sub].short}</a> / <span>${k==='FS'?'Sección única':'Sección '+k}</span></div>
+  <section class="shero">
+    <div>
+      <div class="chiprow rv"><span class="pill acc">${SUBJECTS[sub].code} · ${k==='FS'?'Sección única':'Sección '+k}</span><span class="pill">${esc(S.sector)}</span></div>
+      <h1 class="rv" style="margin-top:16px"><span class="grad">${S.name}</span></h1>
+      <div class="client rv">Cliente: <b style="color:var(--text)">${esc(S.client)}</b></div>
+      <p class="lead rv" style="margin-top:14px">${esc(S.tagline)}</p>
+      <div class="kpis rv"><div class="kpi"><b>${sc.rows.length}</b><span>grupos</span></div><div class="kpi"><b>${PRESENT_MIN} min</b><span>presentación</span></div><div class="kpi"><b>${esc(sc.rows[0].dur)}</b><span>bloque por grupo</span></div>${days.map(d=>`<div class="kpi"><b style="font-size:15px">${d}</b><span>día de presentación</span></div>`).join('')}</div>
+      <div class="chiprow rv" style="margin-top:20px"><a class="btn pri" href="#horario">🗓 Ver mi horario</a><a class="btn" href="#flujo">▶ Flujo de 10 min</a><label class="toggle" style="margin-left:6px" onclick="toggleTeacher(event)"><span class="sw"></span>Modo docente</label></div>
+    </div>
+    <div class="viz rv">${art(S.art,true)}</div>
+  </section>
+  <div class="tabs"><div class="in">
+    <a href="#problema">01 · Problemática</a><a href="#horario">02 · Horario</a><a href="#entrega">03 · Entrega AVA</a><a href="#flujo">04 · Flujo de presentación</a><a href="#rubrica">05 · Rúbrica</a><a href="#checklist">06 · Checklist final</a>
+  </div></div>
+
+  <section class="blk" id="problema"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">01</span>Contexto</div><h2>La problemática del cliente</h2><p>Tu presentación debe empezar por aquí: el cliente compra soluciones a sus problemas, no tecnología.</p></div></div>
+    <div class="prob">${S.problem.map(p=>`<div class="card rv"><h4><span style="font-size:20px">${p[0]}</span>${esc(p[1])}</h4><p>${esc(p[2])}</p></div>`).join('')}</div>
+    <div class="stack rv">${S.stack.map(x=>`<span>${esc(x)}</span>`).join('')}</div>
+  </section>
+
+  <section class="blk" id="horario"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">02</span>Horario oficial</div><h2>¿Cuándo presenta mi grupo?</h2><p>Descarga el horario o agrega tu presentación directo a tu calendario (con recordatorios).</p></div></div>
+    ${scheduleBlock(k)}
+  </section>
+
+  <section class="blk" id="entrega"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">03</span>Entregables</div><h2>Qué subir a AVA</h2></div></div>
+    ${deliverables(k)}
+    <div style="margin-top:16px">${videoChecker(k)}</div>
+  </section>
+
+  <section class="blk" id="flujo"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">04</span>Guion</div><h2>Flujo de presentación al cliente</h2><p>${PRESENT_MIN} minutos para convencer al cliente <b>y</b> demostrar cada punto de la rúbrica. Cada paso indica qué mostrar, qué decir y qué indicador evidencia.</p></div></div>
+    ${teacherBlock(k)}
+    <div style="margin-top:18px">${flowBlock(k)}</div>
+  </section>
+
+  <section class="blk" id="rubrica"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">05</span>Evaluación</div><h2>Rúbrica y ponderaciones</h2></div></div>
+    ${rubricBlock(k)}
+  </section>
+
+  <section class="blk" id="checklist"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">06</span>Antes de entrar</div><h2>Checklist del equipo</h2><p>Revísalo el día anterior y 15 minutos antes de tu bloque.</p></div></div>
+    <div class="grid g2">${preChecklist(k).map((g)=>`<div class="card rv"><h4 style="margin-bottom:10px">${g[0]}</h4>${g[1].map((c,j)=>`<label style="display:flex;gap:10px;padding:5px 0;font-size:14px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent);margin-top:4px"> ${esc(c)}</label>`).join('')}</div>`).join('')}</div>
+  </section>`;
+}
+
+function preChecklist(k){
+  const mob=SECTIONS[k].subject==='movil';
+  return mob?[
+    ['📱 Dispositivo',['Teléfono Android cargado al 100% y con cable.','APK release firmada instalada (la misma subida a AVA).','Forma de proyectar la pantalla del teléfono probada (cable, scrcpy o app de espejo).','Usuarios de prueba por rol listos (datos ficticios).']],
+    ['🖥 Backend y herramientas',['Backend Spring Boot corriendo y BD operativa.','Swagger UI abierto en el navegador.','Android Studio abierto con el proyecto (para pruebas y modificación en vivo).','Reporte de cobertura > 90% generado.']],
+    ['🐙 Repositorio y AVA',['GitHub público con README completo.','Enlace del repositorio enviado antes de la presentación.','APK + enlace de repositorio entregados en AVA.','Trello actualizado con tareas de todos.']],
+    ['🎤 Equipo',['Guion de 10 minutos ensayado con cronómetro.','Cada integrante sabe explicar y modificar cualquier parte.','Plan B si falla la red (modo offline listo para mostrar).','Video bonus (opcional) ≤ 5 min y ≤ 50 MB entregado.']]
+  ]:[
+    ['🌐 Aplicación',['Frontend y backend desplegados (o locales funcionando, con justificación).','Usuarios internos de prueba (JWT) listos.','Ofertas de ejemplo publicadas y CV ficticio para postular.','Función de IA probada con datos ficticios.']],
+    ['🧪 Evidencias',['Swagger operativo.','Reportes de cobertura ≥ 85% frontend y backend.','Manual de usuario y documento técnico listos.','Pruebas listas para ejecutar en vivo.']],
+    ['🐙 Repositorio y AVA',['GitHub público con commits de cada integrante.','Enlace del repositorio entregado en AVA.','Sin secretos ni claves en el repositorio.','Video bonus (opcional) ≤ 5 min y ≤ 50 MB entregado.']],
+    ['🎤 Equipo',['Guion de 10 minutos ensayado con cronómetro.','Partes repartidas: todos intervienen en igual medida.','Cada integrante puede explicar su aporte con lenguaje técnico.','Llegar 15 minutos antes del bloque.']]
+  ];
+}
+
+/* ---------- calendario ---------- */
+const CAL_SEGS=[[8*60,15*60],[19*60,21*60+15]]; const PX=2; const GAP=34;
+function yOf(min){let y=0;for(const [a,b] of CAL_SEGS){if(min<=b){return y+Math.max(0,min-a)*PX}y+=(b-a)*PX+GAP}return y}
+function calHeight(){return CAL_SEGS.reduce((s,[a,b])=>s+(b-a)*PX,0)+GAP*(CAL_SEGS.length-1)}
+function viewCalendar(q){
+  resetTheme();
+  const rows=allRows();const days=[...new Set(rows.map(r=>r.fecha))].sort();
+  const pre=new URLSearchParams(q||'').get('s');
+  const H=calHeight();
+  let axis='';for(const [a,b] of CAL_SEGS){for(let m=a;m<=b;m+=60){axis+=`<div class="hlab" style="top:${yOf(m)}px">${String(m/60|0).padStart(2,'0')}:00</div>`}}
+  const lines=CAL_SEGS.flatMap(([a,b])=>{const o=[];for(let m=a;m<=b;m+=30)o.push(`<div class="hl" style="top:${yOf(m)}px;${m%60?'opacity:.5':''}"></div>`);return o}).join('');
+  const gapY=yOf(15*60);
+  const cols=days.map(d=>{const evs=rows.filter(r=>r.fecha===d);
+    return `<div class="col" style="height:${H}px">${lines}<div class="gap" style="top:${gapY}px;height:${GAP}px">15:00 · · · 19:00</div>${evs.map((r,i)=>{const S=SECTIONS[r.sec];const top=yOf(toMin(r.inicio)),h=yOf(toMin(r.fin))-top;
+      return `<div class="ev" data-sec="${r.sec}" data-key="${r.sec}-${r.n}" style="--c:${S.c};top:${top+1}px;height:${h-2}px;animation-delay:${i*40}ms" onclick="openEv('${r.sec}',${r.n})" title="${esc(r.grupo)} · ${r.inicio}–${r.fin}"><span class="et">${r.inicio} – ${r.fin} · ${r.sec==='FS'?'FS':r.sec}</span><span class="en">${esc(r.grupo)}</span></div>`}).join('')}</div>`}).join('');
+  const heads=days.map(d=>{const r=rows.find(x=>x.fecha===d);const [y,m,dd]=d.split('-').map(Number);const isT=daysUntil(r)===0;return `<div class="dh ${isT?'today':''}"><span>${r.dia}</span><b>${dd}</b><span>${MESES[m-1].slice(0,3)}</span></div>`}).join('');
+  const agenda=days.map(d=>{const evs=rows.filter(r=>r.fecha===d);return `<div class="day"><h4>${fechaLarga(evs[0])}</h4>${evs.map(r=>{const S=SECTIONS[r.sec];return `<div class="it" data-sec="${r.sec}" data-key="${r.sec}-${r.n}" style="--c:${S.c}" onclick="openEv('${r.sec}',${r.n})"><div><div class="t">${r.inicio}<br>${r.fin}</div></div><div><b>${esc(r.grupo)}</b><small>${SUBJECTS[S.subject].short} · ${r.sec==='FS'?'Full Stack':'Sección '+r.sec} · ${S.name}</small></div></div>`}).join('')}</div>`}).join('');
+  return `
+  <div class="crumbs rv"><a href="#/">Inicio</a> / <span>Calendario</span></div>
+  <section class="hero" style="padding:20px 0 26px"><div class="eyebrow rv">Semana del 23 al 27 de noviembre de 2026</div><h1 class="rv" style="margin-top:12px;font-size:clamp(32px,5vw,54px)">Calendario de <span class="grad">presentaciones</span></h1>
+  <p class="lead rv">Filtra por sección, busca tu grupo y toca su bloque para ver el detalle o agregarlo a tu calendario.</p></section>
+  <div class="search rv" style="margin-bottom:14px"><span>🔎</span><input id="calq" type="text" placeholder="Busca tu grupo…" oninput="calFilter()"></div>
+  <div class="cal-filters rv" id="calf"><button data-s="" class="${pre?'':'on'}">Todas</button>${Object.keys(SECTIONS).map(s=>`<button data-s="${s}" style="--c:${SECTIONS[s].c}" class="${pre===s?'on':''}"><i></i>${s==='FS'?'Full Stack':s} · ${SECTIONS[s].name}</button>`).join('')}</div>
+  <div class="chiprow rv" style="margin-bottom:16px"><button class="btn sm" onclick="dlCSV(calSec())">⬇ Descargar horario (.csv)</button><button class="btn sm" onclick="dlICS(calSec())">📅 Agregar a mi calendario (.ics)</button>${Object.entries(PDFS).map(([s,p])=>`<a class="btn sm" href="${p}" download>PDF ${s==='FS'?'Full Stack':s}</a>`).join('')}</div>
+  <div class="cal rv"><div class="dh" style="border-left:0"></div>${heads}<div class="axis" style="height:${H}px;position:relative">${axis}</div>${cols}</div>
+  <div class="agenda rv">${agenda}</div>
+  <div class="alert warn rv" style="margin-top:18px"><span class="ic">ℹ️</span><div><b>Horario oficial</b><p>Datos tomados directamente de los PDF del sorteo. Ante cualquier diferencia prevalece el PDF oficial. Hora local de Chile continental.</p></div></div>`;
+}
+function calSec(){const b=$('#calf button.on');return b?b.dataset.s:''}
+function calFilter(){const s=calSec();const q=($('#calq')?.value||'').trim().toLowerCase();
+  $$('.ev,.agenda .it').forEach(e=>{const [sec,n]=e.dataset.key.split('-');const r=SCHED[sec].rows[+n-1];const okS=!s||sec===s;const okQ=!q||r.grupo.toLowerCase().includes(q);e.classList.toggle('dim',!(okS&&okQ));e.classList.toggle('hit',!!q&&okS&&okQ)})}
+
+function openEv(sec,n){const r=SCHED[sec].rows[n-1],S=SECTIONS[sec],sub=SUBJECTS[S.subject];
+  $('#modalBox').innerHTML=`<button class="x" onclick="closeModal()" aria-label="Cerrar">×</button>
+  <span class="pill" style="color:${S.c};border-color:${S.c}66">${sub.code} · ${sec==='FS'?'Full Stack':'Sección '+sec}</span>
+  <h3 style="margin:12px 0 0;font-size:24px">${esc(r.grupo)}</h3>
+  <dl><dt>Proyecto</dt><dd>${S.name} · ${esc(S.client)}</dd><dt>Día</dt><dd>${fechaLarga(r)} de 2026</dd><dt>Bloque</dt><dd class="mono" style="color:${S.c}">${r.inicio} – ${r.fin}</dd><dt>Tiempo</dt><dd>${r.dur} (${PRESENT_MIN} min presentación)</dd><dt>Orden</dt><dd>N.º ${r.n} · ${r.clase}</dd><dt>Cuándo</dt><dd>${untilTxt(r)}</dd></dl>
+  <div class="chiprow"><button class="btn sm pri" onclick="dlICS('${sec}',${n})">📅 Agregar a mi calendario</button><a class="btn sm" href="#/${S.subject}/${sec}" onclick="closeModal()">Ver guía de la sección →</a></div>`;
+  $('#modal').classList.add('open')}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+function viewNotFound(){resetTheme();return `<section class="hero"><h1>Página no encontrada</h1><p class="lead"><a href="#/">Volver al inicio</a></p></section>`}
+
+/* ---------- modo docente ---------- */
+let CUR=null;
+function tKey(k){const g=store.get('ev3:grp:'+k,null);return `ev3:${k}:${g||1}`}
+function teacherState(k){const g=store.get('ev3:grp:'+k,1);return {n:g,...store.get(`ev3:${k}:${g}`,{})}}
+function saveState(k,patch){const key=tKey(k);const s=store.get(key,{});store.set(key,{...s,...patch});calcScore(k)}
+function toggleTeacher(e){e.preventDefault();document.body.classList.toggle('teacher');store.set('ev3:teacher',document.body.classList.contains('teacher'));if(CUR)calcScore(CUR)}
+function switchGroup(k,n){store.set('ev3:grp:'+k,+n);route()}
+function saveCk(k,el){const s=store.get(tKey(k),{});const ck=s.ck||{};ck[el.dataset.ck]=el.checked;saveState(k,{ck})}
+function setLv(k,i,v,btn){const s=store.get(tKey(k),{});const lv=s.lv||{};lv[i]=lv[i]===v?undefined:v;saveState(k,{lv});$$(`.lvls[data-i="${i}"] button`).forEach(b=>b.classList.toggle('on',+b.dataset.v===lv[i]))}
+function saveBonus(k,v){saveState(k,{bonus:v})}
+function saveNotes(k,v){const key=tKey(k);const s=store.get(key,{});store.set(key,{...s,notes:v})}
+function resetEval(k){store.set(tKey(k),{});route()}
+function nota(p){const n=p<60?1+p*3/60:4+(p-60)*3/40;return Math.round(n*10)/10}
+function calcScore(k){if(!$('#sc-pct'))return;const S=SECTIONS[k],R=S.subject==='movil'?MOBILE_RUBRIC:FS_RUBRIC;const s=store.get(tKey(k),{});const lv=s.lv||{};
+  const tot=R.reduce((a,b)=>a+b.w,0);let got=0,done=0;R.forEach((r,i)=>{if(lv[i]!=null){got+=r.w*lv[i]/100;done++}});
+  const pct=got/tot*100;const n=nota(pct);
+  $('#sc-pct').textContent=done?pct.toFixed(1)+'%':'—';$('#sc-nota').textContent=done?n.toFixed(1).replace('.',','):'—';
+  $('#sc-final').textContent=done?Math.min(7,n+(s.bonus?BONUS:0)).toFixed(1).replace('.',','):'—';
+  const ck=s.ck||{};const nck=$$('.checks input').length;$('#sc-ck').textContent=`${Object.values(ck).filter(Boolean).length}/${nck}`;
+  const cur=$('#tgroup');if(cur)cur.value=store.get('ev3:grp:'+k,1)}
+
+/* ---------- verificación de video ---------- */
+function bindVideo(k){const inp=$('#vf-'+k),drop=$('#drop-'+k),out=$('#vr-'+k);if(!inp)return;
+  const check=f=>{const ok=(c,t)=>`<div>${c?'✅':'❌'} ${t}</div>`;const mb=f.size/1048576;const isMp4=/\.mp4$/i.test(f.name)||f.type==='video/mp4';
+    out.innerHTML=ok(isMp4,`Formato: ${esc(f.name.split('.').pop().toUpperCase())} ${isMp4?'':'(debe ser .mp4)'}`)+ok(mb<=50,`Peso: ${mb.toFixed(1)} MB ${mb<=50?'(≤ 50 MB)':'(supera 50 MB)'}`)+'<div>⏳ Leyendo duración…</div>';
+    const v=document.createElement('video');v.preload='metadata';v.onloadedmetadata=()=>{const d=v.duration;URL.revokeObjectURL(v.src);const mm=Math.floor(d/60),ss=Math.round(d%60);
+      out.lastChild.remove();out.insertAdjacentHTML('beforeend',ok(d<=300.5,`Duración: ${mm}:${String(ss).padStart(2,'0')} ${d<=300.5?'(≤ 5:00)':'(supera 5 minutos)'}`));
+      const all=isMp4&&mb<=50&&d<=300.5;out.insertAdjacentHTML('beforeend',`<div class="alert ${all?'ok':'bad'}" style="margin-top:8px"><span class="ic">${all?'🎉':'⚠️'}</span><div><b>${all?'¡Tu video cumple! Súbelo a AVA para optar a +0,2.':'Tu video aún no cumple los requisitos.'}</b></div></div>`)};
+    v.onerror=()=>{out.lastChild.remove();out.insertAdjacentHTML('beforeend','<div>⚠️ No se pudo leer la duración en este navegador; revísala manualmente (máx. 5:00).</div>')};v.src=URL.createObjectURL(f)};
+  inp.onchange=()=>inp.files[0]&&check(inp.files[0]);
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');e.dataTransfer.files[0]&&check(e.dataTransfer.files[0])}}
+
+function hlRows(q){q=q.trim().toLowerCase();$$('.sched tbody tr[data-n]').forEach(tr=>{const t=tr.querySelector('.g').textContent.toLowerCase();tr.classList.toggle('hit',!!q&&t.includes(q))});const f=$('.sched tr.hit');if(f)f.scrollIntoView({behavior:'smooth',block:'center'})}
+
+/* ---------- búsqueda global ---------- */
+function bindSearch(){const q=$('#q');if(!q)return;const out=$('#qres');const rows=allRows();
+  q.oninput=()=>{const v=q.value.trim().toLowerCase();if(v.length<2){out.innerHTML='';return}
+    const hits=rows.filter(r=>r.grupo.toLowerCase().includes(v)).slice(0,12);
+    out.innerHTML=hits.length?hits.map(r=>{const S=SECTIONS[r.sec];return `<div class="res" style="border-left:4px solid ${S.c}"><div><div class="who">${esc(r.grupo)}</div><div style="color:var(--muted);font-size:13px">${SUBJECTS[S.subject].short} · ${r.sec==='FS'?'Full Stack':'Sección '+r.sec} · ${S.name}</div></div><div style="text-align:right"><div class="when">${fechaLarga(r)} · ${r.inicio} – ${r.fin}</div><div class="chiprow" style="justify-content:flex-end;margin-top:6px"><button class="btn sm" onclick="dlICS('${r.sec}',${r.n})">📅 .ics</button><a class="btn sm" href="#/${S.subject}/${r.sec}">Guía →</a></div></div></div>`}).join(''):'<div class="res" style="color:var(--muted)">No se encontraron grupos con ese nombre.</div>'}}
+
+/* ======================= ROUTER ======================= */
+function route(){
+  const h=location.hash.replace(/^#\/?/,'');
+  if(h && !h.includes('/') && document.getElementById(h) && h!=='') {document.getElementById(h).scrollIntoView({behavior:'smooth'});return}
+  const [path,query]=h.split('?');const p=path.split('/').filter(Boolean);
+  let html,nav='home';CUR=null;
+  if(!p.length)html=viewHome();
+  else if(p[0]==='calendario'){html=viewCalendar(query);nav='cal'}
+  else if(SUBJECTS[p[0]]&&!p[1]){html=viewSubject(p[0]);nav=p[0]}
+  else if(SUBJECTS[p[0]]&&p[1]){html=viewSection(p[0],p[1]);nav=p[0];CUR=SECTIONS[p[1]]?p[1]:null}
+  else html=viewNotFound();
+  const app=$('#app');app.style.animation='none';app.offsetHeight;app.style.animation='';app.innerHTML=html;
+  $$('.navlinks a').forEach(a=>a.classList.toggle('on',a.dataset.nav===nav));
+  if(!h.includes('#'))window.scrollTo({top:0,behavior:'instant'});
+  afterRender();
+}
+function afterRender(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');$$('.wbar i',e.target).forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.rv').forEach((el,i)=>{el.style.transitionDelay=Math.min(i%6*60,300)+'ms';io.observe(el)});
+  setTimeout(()=>$$('.rv:not(.in)').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),1500);
+  $$('[data-count]').forEach(el=>{const t=+el.dataset.count;let s=null;const step=ts=>{s=s||ts;const p=Math.min((ts-s)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+  typeLoop();bindSearch();
+  if(CUR){bindVideo(CUR);calcScore(CUR);
+    $$('.tabs a').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+    $$('a[href^="#horario"],a[href^="#flujo"],a[href^="#video-"]').forEach(a=>a.onclick=e=>{e.preventDefault();document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'})});
+    const secs=$$('section.blk[id]');const tabs=$$('.tabs a');const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)tabs.forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});secs.forEach(s=>so.observe(s));
+    const c=$('#cnt');if(c){let n=0;clearInterval(window._cnt);window._cnt=setInterval(()=>{n=(n+1)%19;c.textContent=n},260)}
+  }
+  if($('#calf')){$$('#calf button').forEach(b=>b.onclick=()=>{$$('#calf button').forEach(x=>x.classList.remove('on'));b.classList.add('on');calFilter()});calFilter()}
+  const bs=$('a[href="#buscar"]');if(bs)bs.onclick=e=>{e.preventDefault();$('#buscar').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#q').focus(),500)};
+}
+let typeT;function typeLoop(){const el=$('#typed');if(!el)return;clearTimeout(typeT);const msgs=['> ./presentar --cliente --tiempo=10min','> verificando APK firmada… ✓','> swagger-ui: 200 OK ✓','> cobertura de pruebas: lista ✓','> git log --author=todos ✓'];let i=0,j=0,del=false;
+  const tick=()=>{if(!document.body.contains(el))return;const m=msgs[i];el.textContent=m.slice(0,j);if(!del&&j<m.length){j++;typeT=setTimeout(tick,45)}else if(!del){del=true;typeT=setTimeout(tick,1400)}else if(j>0){j--;typeT=setTimeout(tick,18)}else{del=false;i=(i+1)%msgs.length;typeT=setTimeout(tick,300)}};tick()}
+
+/* ======================= FONDO ANIMADO (partículas conectadas) ======================= */
+const fx={color:'124,156,255'};
+(function(){const c=$('#bgfx'),x=c.getContext('2d');let W,H,P=[];const R=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rs(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';const n=Math.min(70,Math.floor(innerWidth*innerHeight/22000));P=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25*devicePixelRatio,vy:(Math.random()-.5)*.25*devicePixelRatio}))}
+  function fr(){x.clearRect(0,0,W,H);const d=130*devicePixelRatio;for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+    for(let i=0;i<P.length;i++){const a=P[i];x.fillStyle=`rgba(${fx.color},.5)`;x.beginPath();x.arc(a.x,a.y,1.3*devicePixelRatio,0,7);x.fill();
+      for(let j=i+1;j<P.length;j++){const b=P[j],dx=a.x-b.x,dy=a.y-b.y,dd=Math.hypot(dx,dy);if(dd<d){x.strokeStyle=`rgba(${fx.color},${.14*(1-dd/d)})`;x.lineWidth=devicePixelRatio*.8;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+    if(!R)requestAnimationFrame(fr)}
+  addEventListener('resize',rs);rs();fr()})();
+
+if(store.get('ev3:teacher',false))document.body.classList.add('teacher');
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
