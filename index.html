@@ -269,8 +269,16 @@ textarea{width:100%;min-height:80px;resize:vertical}
 .modal dd{margin:0;font-weight:500}
 
 /* video check */
-.drop{border:2px dashed var(--line2);border-radius:var(--r);padding:26px;text-align:center;cursor:pointer;transition:.2s}
-.drop:hover,.drop.over{border-color:var(--accent);background:rgba(var(--glow),.05)}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:180px;border:2px dashed var(--line2);border-radius:var(--r);padding:24px 18px;text-align:center;cursor:pointer;transition:.2s;background:rgba(255,255,255,.015)}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(var(--glow),.06)}
+.drop:hover .drop-ic,.drop.over .drop-ic{transform:translateY(-3px) scale(1.05)}
+.drop-ic{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:26px;background:rgba(var(--glow),.12);border:1px solid rgba(var(--glow),.35);transition:.2s}
+.drop b{font-size:15px}
+.drop .drop-or{color:var(--dim);font-size:12px}
+.drop-req{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}
+.drop-req span{font:600 11px var(--mono,monospace);padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--muted)}
+.vtips{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:13px;color:var(--muted)}
+.vtips li{display:flex;gap:8px;align-items:flex-start}
 .vres{margin-top:12px;display:grid;gap:6px}
 .vres div{font-size:14px}
 
@@ -730,9 +738,9 @@ function deliverables(k){
 function videoChecker(k){
   return `<div class="card rv" id="video-${k}">
     <div class="grid g2" style="align-items:center">
-      <div><div class="eyebrow">Herramienta</div><h3 style="margin:8px 0">Verifica tu video antes de subirlo</h3><p style="color:var(--muted);margin:0 0 12px;font-size:14px">Selecciona tu archivo: se revisa <b>en tu propio navegador</b> (no se sube a ningún lado) que sea MP4, dure ≤ 5:00 y pese ≤ 50 MB.</p>
-      <p style="color:var(--dim);font-size:13px;margin:0">💡 Si pesa más de 50 MB, comprímelo con HandBrake (preset «Fast 720p30») o exporta a 720p.</p></div>
-      <div><label class="drop" id="drop-${k}"><input type="file" accept="video/mp4,.mp4" hidden id="vf-${k}"><div style="font-size:30px">🎬</div><b>Toca o arrastra tu video aquí</b><div style="color:var(--muted);font-size:13px">.mp4 · máx. 5 min · máx. 50 MB</div></label><div class="vres" id="vr-${k}"></div></div>
+      <div><div class="eyebrow">Herramienta</div><h3 style="margin:8px 0 10px">Verifica tu video antes de subirlo</h3><p style="color:var(--muted);margin:0 0 14px;font-size:14px">Selecciona tu archivo y se revisa <b style="color:var(--text)">en tu propio navegador</b> (no se sube a ningún lado).</p>
+      <ul class="vtips"><li><span>✅</span><span>Formato MP4, duración ≤ 5:00 y peso ≤ 50 MB.</span></li><li><span>💡</span><span>¿Pesa más de 50 MB? Comprímelo con HandBrake (preset «Fast 720p30») o exporta a 720p.</span></li></ul></div>
+      <div><label class="drop" id="drop-${k}"><input type="file" accept="video/mp4,.mp4" hidden id="vf-${k}"><span class="drop-ic">🎬</span><b>Arrastra tu video aquí</b><span class="drop-or">o</span><span class="btn sm pri">Elegir archivo</span><span class="drop-req"><span>.mp4</span><span>≤ 5 min</span><span>≤ 50 MB</span></span></label><div class="vres" id="vr-${k}"></div></div>
     </div></div>`;
 }
 
