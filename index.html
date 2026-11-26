@@ -523,7 +523,7 @@ const SECTIONS = {
   c:'#fb7185',c2:'#a78bfa',glow:'251,113,133',art:'jobs',
   tagline:'MVP Full Stack que centraliza ofertas, postulaciones, CV y evaluaciones psicolaborales, con apoyo de IA.',
   problem:[['📋','Procesos dispersos','Candidatos, ofertas, postulaciones y solicitudes de evaluación psicolaboral se gestionan en distintos lugares.'],['📄','CV sin orden','Los CV deben quedar en una carpeta privada por postulante, vinculados a su postulación y oferta.'],['🤖','Apoyo inteligente','La IA debe ayudar al analista (resúmenes, preguntas, puntuación orientativa) sin decidir contrataciones.']],
-  stack:['React','Bootstrap 5 / Tailwind','Spring Boot / Node.js (monolito)','Base de datos','REST + Swagger/OpenAPI','JWT','Almacenamiento privado de CV','Modelo de IA','Vitest/Jest + RTL + user-event','Cobertura ≥ 85% front y back','Despliegue (Render/Railway/AWS…)']}
+  stack:['React','Bootstrap 5 / Tailwind','Spring Boot / Node.js (monolito)','Base de datos','REST + Swagger/OpenAPI','JWT + roles','Contraseñas con hash (BCrypt)','Carpeta por postulante (CV)','Modelo de IA','Vitest/Jest + RTL + user-event','Cobertura ≥ 85% front y back','Despliegue (Render/Railway/AWS…)']}
 };
 
 SECTIONS.FS.flow = [
@@ -775,11 +775,22 @@ const FEEDBACK=[
   ['🚀','Vende tu solución','Muestra seguridad, destaca tus fortalezas y el impacto que tu aplicación puede tener para el cliente.']
 ];
 const AVOID=[['“Esto es simple…”','“Esta funcionalidad resuelve ___ para el cliente.”'],['“No tuvimos tiempo de…”','“Como siguiente etapa proponemos…”'],['“Esto no cambió mucho.”','“Mejoramos ___ a partir de la retroalimentación.”'],['“No sé.” (o inventar)','“No lo tengo claro ahora; lo abordaríamos así: ___.”']];
+const FS_TI=[
+  ['📁','Carpeta automática al postular','Requerimiento de AquaChile: al postular se crea la carpeta del postulante (nombre + ID único) con su CV dentro, vinculada a su postulación y oferta. Muéstrala en vivo.'],
+  ['🧰','Tecnologías utilizadas','Nombra el stack completo: frontend (React + librerías), backend (framework y lenguaje), base de datos (motor y por qué), APIs/endpoints y el modelo de IA (proveedor, modelo y cómo se integra).'],
+  ['🔑','Contraseñas encriptadas','Las contraseñas se guardan con hash (BCrypt, Argon2 o similar), nunca en texto plano. Muéstralo en la BD y explica dónde se aplica.'],
+  ['🛡️','Protección del acceso','JWT con expiración, roles en la API, rutas protegidas en el frontend y 401/403 sin token o sin permiso. Explica que ocultar un botón no basta.']
+];
 function feedbackBlock(k){
   const fs=k==='FS';
   return `
   <div class="alert bad rv"><span class="ic">📣</span><div><b>Mañana: llega con anticipación. Habrá revisión previa</b><p>Por los problemas técnicos y la poca preparación que se vio en algunas presentaciones de esta semana, <b>el docente revisará tu proyecto y tu presentación antes de autorizar que presentes ante el cliente</b>. Se evalúa la aplicación <b>y también</b> tu presentación y tu desempeño frente al cliente.</p></div></div>
   <div class="alert ok rv" style="margin-top:12px"><span class="ic">💼</span><div><b>No es solo una evaluación académica</b><p>Presentas ante profesionales de empresas reales que observan tu comunicación, tu conocimiento técnico, cómo respondes preguntas y tu profesionalismo. <b>AquaChile tiene profesionales del área de selección buscando perfiles destacados</b> para prácticas y futuras oportunidades laborales. Aprovecha esta instancia.</p></div></div>
+  ${fs?`<div class="card rv" style="margin-top:18px;border-color:var(--accent);background:linear-gradient(135deg,rgba(var(--glow),.08),transparent 60%)">
+    <div class="eyebrow">Estará presente personal de TI de AquaChile</div><h3 style="margin:8px 0 6px">🔐 Lo que más valoran: no lo olvides</h3>
+    <p style="color:var(--muted);font-size:14px;margin:0 0 14px">Muéstralo explícitamente y nómbralo con lenguaje técnico. Si no lo dices, el cliente no lo ve.</p>
+    <div class="grid g2">${FS_TI.map(f=>`<div style="display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line2);border-radius:12px"><span style="font-size:22px;line-height:1">${f[0]}</span><div><b style="display:block;margin-bottom:4px">${esc(f[1])}</b><span style="color:var(--muted);font-size:13.5px">${esc(f[2])}</span></div></div>`).join('')}</div>
+  </div>`:''}
   <div class="grid g2" style="margin-top:18px">${FEEDBACK.map((f,i)=>`<div class="card rv" style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px"><span style="font-size:24px;line-height:1">${f[0]}</span><div><b style="display:block;margin-bottom:4px"><span class="mono" style="color:var(--accent);font-size:12px">${String(i+1).padStart(2,'0')}</span> ${esc(f[1])}</b><span style="color:var(--muted);font-size:14px">${esc(f[2])}</span></div></div>`).join('')}</div>
   <div class="grid g2" style="margin-top:18px">
     <div class="card rv"><div class="eyebrow">Cómo armar la demo</div><h3 style="margin:8px 0 10px">🎬 Video narrado + puntos en vivo</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px">
@@ -799,15 +810,22 @@ function applyFeedbackFlow(k,flow){
   if(!hasFeedback(k))return flow;
   flow=flow.map(f=>({...f,show:[...f.show],checks:[...f.checks],rub:[...f.rub]}));
   if(k==='FS'){
-    flow[0].show.push('PPT breve (opcional): solo problema, arquitectura y valor. Sin texto para leer.');
+    flow[0].show.push('Nombrar las tecnologías (lo valora TI de AquaChile): frontend, backend, base de datos (motor y por qué), APIs y modelo de IA.','PPT breve (opcional): solo problema, arquitectura y valor. Sin texto para leer.');
+    flow[0].checks.push('Nombra tecnologías de frontend, backend, BD, APIs e IA.');
     flow[1].title='Portal público: buscar y postular (video narrado)';
     flow[1].say='“Le mostramos en este video cómo un postulante encuentra una oferta y postula, sin iniciar sesión.”';
-    flow[1].show=['Video pregrabado del portal: listado, búsqueda, filtro y detalle de una oferta.','Postulación con formulario y CV de prueba grabada antes (no llenar formularios en vivo).','Narrar: sección, rol (postulante sin sesión) y qué problema de AquaChile resuelve.','Mostrar en vivo la carpeta del postulante (nombre + ID único) con su CV almacenado.'];
+    flow[1].show=['Video pregrabado del portal: listado, búsqueda, filtro y detalle de una oferta.','Postulación con formulario y CV de prueba grabada antes (no llenar formularios en vivo).','Narrar: sección, rol (postulante sin sesión) y qué problema de AquaChile resuelve.','⚠️ Requerimiento de AquaChile: al postular se crea automáticamente la carpeta del postulante (nombre + ID único). Mostrarla en vivo con el CV dentro.'];
+    flow[1].checks.push('Muestra la carpeta creada al postular, con el CV dentro.');
     flow[1].checks.push('El video está narrado: sección, rol y valor para el cliente.');
     flow[2].say='“Ahora operamos como analista de reclutamiento, ya con sesión iniciada.”';
     flow[2].show=flow[2].show.filter(x=>!/^Login/.test(x));
     flow[2].show.unshift('Partir con sesión iniciada como analista (no mostrar login: el JWT se demuestra en Swagger).');
     flow[2].show.push('Lo repetitivo (crear oferta, cambiar estados) puede ir en video; narrar siempre qué rol y qué sección.');
+    flow[3].title='API REST, Swagger, JWT y seguridad';
+    flow[3].show.push('Contraseñas encriptadas con hash (BCrypt/Argon2): mostrar en la BD que no se guardan en texto plano.','Protección del acceso: expiración del token, roles en la API y rutas protegidas en el frontend.','Nombrar la base de datos y las APIs utilizadas (endpoints principales).');
+    flow[3].checks.push('Muestra contraseñas con hash en la BD.','Explica la protección del acceso (JWT, roles, rutas protegidas).');
+    flow[4].show.unshift('Nombrar el modelo/proveedor de IA y cómo se integra (API, prompt, qué datos se envían).');
+    flow[4].checks.push('Nombra el modelo de IA y explica su integración.');
   }else{
     const d=flow[1];
     d.title='Demo del flujo principal (video narrado + teléfono)';
@@ -930,6 +948,7 @@ function viewSection(sub,k){
   <section class="blk" id="checklist"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">06</span>Antes de entrar</div><h2>Checklist del equipo</h2><p>Revísalo el día anterior y ${hasFeedback(k)?'antes de la revisión previa del docente':'15 minutos antes de tu bloque'}.</p></div></div>
     <div class="grid g2">${[...preChecklist(k),...(hasFeedback(k)?[
       ['👔 Presentación personal',['Vestimenta formal o semiformal, ordenada y sin gorro.','Cámara encendida, fondo ordenado y buena luz.','Lenguaje profesional: nada de «esto es simple», «no tuvimos tiempo» ni «esto no cambió mucho».','Si no sé algo, lo reconozco y explico cómo lo abordaría (no invento).']],
+      ...(k==='FS'?[['🔐 Lo que valora TI de AquaChile',['Carpeta del postulante (nombre + ID) creada al postular, lista para mostrar.','Tecnologías nombradas: frontend, backend, BD, APIs y modelo de IA.','Contraseñas con hash (BCrypt/Argon2) visibles en la BD.','Protección de acceso: JWT, roles, rutas protegidas, 401/403.']]]:[]),
       ['🎬 Demo y conexión',['Video de la demo grabado, narrado y probado (audio y calidad) en el equipo que comparte pantalla.','No se muestra login ni registro: sesión iniciada y datos de prueba cargados.','PPT breve (opcional) lista y sin texto para leer.','Internet, micrófono, cámara y Teams probados'+(k==='FS'?'.':'; emulador o teléfono y microservicios corriendo.')]]
     ]:[])].map((g)=>`<div class="card rv"><h4 style="margin-bottom:10px">${g[0]}</h4>${g[1].map((c,j)=>`<label style="display:flex;gap:10px;padding:5px 0;font-size:14px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent);margin-top:4px"> ${esc(c)}</label>`).join('')}</div>`).join('')}</div>
   </section>`;
