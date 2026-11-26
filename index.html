@@ -747,12 +747,76 @@ function scheduleBlock(k){
   </div></div>
   <div class="search rv" style="margin-bottom:12px"><span>🔎</span><input type="text" placeholder="Busca tu grupo en esta sección…" oninput="hlRows(this.value)"></div>
   <div class="rub-wrap rv"><table class="sched"><thead><tr><th>N.º</th><th>Grupo</th><th>Bloque</th><th class="hide-m">Tiempo</th><th class="hide-m">Cuándo</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
-  <div class="alert bad rv" style="margin-top:16px"><span class="ic">⏰</span><div><b>Tu horario es obligatorio</b><p>El orden fue sorteado al azar (Fisher-Yates) y todos los grupos tienen el mismo tiempo. Llega <b>al menos 15 minutos antes</b> con todo funcionando${SECTIONS[k].subject==='movil'?' (teléfono cargado, APK instalada, backend corriendo, Swagger abierto)':' (frontend, backend y Swagger listos)'}. Ante cualquier duda, prevalece el <b>PDF oficial</b>.</p></div></div>
+  <div class="alert bad rv" style="margin-top:16px"><span class="ic">⏰</span><div><b>Tu horario es obligatorio</b><p>El orden fue sorteado al azar (Fisher-Yates) y todos los grupos tienen el mismo tiempo. Llega <b>${hasFeedback(k)?'con anticipación (el docente revisará tu proyecto antes de autorizarte a presentar)':'al menos 15 minutos antes'}</b> con todo funcionando${SECTIONS[k].subject==='movil'?' (teléfono cargado, APK instalada, backend corriendo, Swagger abierto)':' (frontend, backend y Swagger listos)'}. Ante cualquier duda, prevalece el <b>PDF oficial</b>.</p></div></div>
   <div class="alert warn rv" style="margin-top:12px"><span class="ic">🎥</span><div><b>Reunión de Teams</b><p>Cada clase tiene su enlace de Teams (botón 🎥). Teams solo agenda en bloques de 30 minutos, por lo que la invitación puede mostrar una hora levemente distinta: <b>tu hora oficial es la del PDF</b> (la de esta tabla).</p></div></div>`;
 }
 
+/* ---------- recomendaciones del cliente (feedback AquaChile + Southbound, semana 23–27 nov) ---------- */
+const FEEDBACK_SECS=['03D','FS'];
+const hasFeedback=k=>FEEDBACK_SECS.includes(k);
+const FEEDBACK=[
+  ['👔','Vestimenta formal o semiformal','Asiste bien vestido, ordenado y sin gorro. Cuida tu presentación personal, actitud y lenguaje.'],
+  ['🧠','Dominio del proyecto','Todos los integrantes deben saber qué problema resuelven, cómo funciona la app y qué valor aporta al cliente.'],
+  ['🙅','No inventes respuestas','Si no sabes algo, reconócelo y explica cómo lo abordarías. Es mejor que entregar información incorrecta al cliente.'],
+  ['🎬','Demo apoyada en video','Recomendación directa de AquaChile: graba antes el funcionamiento y úsalo como apoyo, sin perder tiempo llenando formularios ni repitiendo procesos.'],
+  ['🗣️','Narra la demostración','Di en qué sección estás, con qué rol operas y cómo cada funcionalidad responde a la problemática. No navegues pantallas en silencio.'],
+  ['⏱️','Optimiza el tiempo','No muestres login ni registro. Si usas PPT, que sea breve, aporte valor y respete los tiempos.'],
+  ['🔌','Preparación técnica','Antes de empezar verifica app, microservicios, emulador, datos de prueba, internet, cámara, micrófono y Teams.'],
+  ['💼','Comunicación profesional','No leas todo el tiempo, no improvises, evita el lenguaje informal y los silencios largos. No minimices tu trabajo.'],
+  ['🔁','Ensaya','Practica el flujo completo, reparte las intervenciones entre los integrantes y controla los tiempos con cronómetro.'],
+  ['🚀','Vende tu solución','Muestra seguridad, destaca tus fortalezas y el impacto que tu aplicación puede tener para el cliente.']
+];
+const AVOID=[['“Esto es simple…”','“Esta funcionalidad resuelve ___ para el cliente.”'],['“No tuvimos tiempo de…”','“Como siguiente etapa proponemos…”'],['“Esto no cambió mucho.”','“Mejoramos ___ a partir de la retroalimentación.”'],['“No sé.” (o inventar)','“No lo tengo claro ahora; lo abordaríamos así: ___.”']];
+function feedbackBlock(k){
+  const fs=k==='FS';
+  return `
+  <div class="alert bad rv"><span class="ic">📣</span><div><b>Mañana: llega con anticipación. Habrá revisión previa</b><p>Por los problemas técnicos y la poca preparación que se vio en algunas presentaciones de esta semana, <b>el docente revisará tu proyecto y tu presentación antes de autorizar que presentes ante el cliente</b>. Se evalúa la aplicación <b>y también</b> tu presentación y tu desempeño frente al cliente.</p></div></div>
+  <div class="alert ok rv" style="margin-top:12px"><span class="ic">💼</span><div><b>No es solo una evaluación académica</b><p>Presentas ante profesionales de empresas reales que observan tu comunicación, tu conocimiento técnico, cómo respondes preguntas y tu profesionalismo. <b>AquaChile tiene profesionales del área de selección buscando perfiles destacados</b> para prácticas y futuras oportunidades laborales. Aprovecha esta instancia.</p></div></div>
+  <div class="grid g2" style="margin-top:18px">${FEEDBACK.map((f,i)=>`<div class="card rv" style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px"><span style="font-size:24px;line-height:1">${f[0]}</span><div><b style="display:block;margin-bottom:4px"><span class="mono" style="color:var(--accent);font-size:12px">${String(i+1).padStart(2,'0')}</span> ${esc(f[1])}</b><span style="color:var(--muted);font-size:14px">${esc(f[2])}</span></div></div>`).join('')}</div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card rv"><div class="eyebrow">Cómo armar la demo</div><h3 style="margin:8px 0 10px">🎬 Video narrado + puntos en vivo</h3><ul class="clean ticks" style="color:var(--muted);font-size:14px">
+      <li><b style="color:var(--text)">En video (grabado antes, 2–3 min):</b> ${fs?'postulación con formulario y carga de CV, creación de ofertas y cambios de estado de la evaluación':'recorridos largos o repetitivos: listados, filtros, calendario, check-in/check-out y bloqueo de disponibilidad'}.</li>
+      <li><b style="color:var(--text)">Narración en vivo:</b> “Estamos en ___, operando como ___, y esto resuelve ___”.</li>
+      <li><b style="color:var(--text)">En vivo (lo que exige la rúbrica):</b> ${fs?'Swagger + JWT (401/403 vs 200), IA, ejecución de pruebas y respuestas a preguntas':'app en el teléfono, dato modificado en Swagger que aparece en la app, prueba unitaria y modificación en vivo'}.</li>
+      <li>Sesión ya iniciada: <b style="color:var(--text)">no mostrar login ni registro</b>${fs?' (la seguridad JWT se demuestra en Swagger)':''}.</li>
+      <li>Video abierto en el computador que comparte pantalla en Teams y probado con audio y calidad.</li></ul></div>
+    <div class="card rv"><div class="eyebrow">Lenguaje profesional</div><h3 style="margin:8px 0 10px">🚫 Evita → ✅ Mejor di</h3>
+      ${AVOID.map(a=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--line,rgba(255,255,255,.08));font-size:14px"><span style="color:#f87171">${esc(a[0])}</span><span style="color:var(--text)">${esc(a[1])}</span></div>`).join('')}
+    </div>
+  </div>
+  <p class="rv" style="color:var(--dim);font-size:13px;margin:14px 0 0">Asume este proceso con seriedad, responsabilidad, compromiso y profesionalismo. Confiamos en tus capacidades. ¡Mucho éxito!</p>`;
+}
+/* ajusta el guion de las secciones con feedback: demo con video, sin login */
+function applyFeedbackFlow(k,flow){
+  if(!hasFeedback(k))return flow;
+  flow=flow.map(f=>({...f,show:[...f.show],checks:[...f.checks],rub:[...f.rub]}));
+  if(k==='FS'){
+    flow[0].show.push('PPT breve (opcional): solo problema, arquitectura y valor. Sin texto para leer.');
+    flow[1].title='Portal público: buscar y postular (video narrado)';
+    flow[1].say='“Le mostramos en este video cómo un postulante encuentra una oferta y postula, sin iniciar sesión.”';
+    flow[1].show=['Video pregrabado del portal: listado, búsqueda, filtro y detalle de una oferta.','Postulación con formulario y CV de prueba grabada antes (no llenar formularios en vivo).','Narrar: sección, rol (postulante sin sesión) y qué problema de AquaChile resuelve.','Mostrar en vivo la carpeta del postulante (nombre + ID único) con su CV almacenado.'];
+    flow[1].checks.push('El video está narrado: sección, rol y valor para el cliente.');
+    flow[2].say='“Ahora operamos como analista de reclutamiento, ya con sesión iniciada.”';
+    flow[2].show=flow[2].show.filter(x=>!/^Login/.test(x));
+    flow[2].show.unshift('Partir con sesión iniciada como analista (no mostrar login: el JWT se demuestra en Swagger).');
+    flow[2].show.push('Lo repetitivo (crear oferta, cambiar estados) puede ir en video; narrar siempre qué rol y qué sección.');
+  }else{
+    const d=flow[1];
+    d.title='Demo del flujo principal (video narrado + teléfono)';
+    d.say='“Le mostramos un día real de un guía usando Lince. Estamos operando como ___ en la sección ___.”';
+    d.show=d.show.filter(x=>!/^Login/.test(x));
+    d.show.unshift('Video pregrabado del recorrido (2–3 min) narrado en vivo: sección, rol (guía/transportista o coordinación) y qué problema resuelve.','App ya autenticada en el teléfono: no mostrar login.');
+    d.checks.push('El video está narrado: sección, rol y valor para Southbound.');
+    flow[0].show.push('PPT breve (opcional): solo problema y valor para Southbound. Sin texto para leer.');
+  }
+  const last=flow[flow.length-1];
+  last.show.push('Si no sabes una respuesta, no la inventes: reconócelo y explica cómo lo abordarías.');
+  last.checks.push('Responde con honestidad, sin inventar información.');
+  return flow;
+}
+
 function flowBlock(k){
-  const S=SECTIONS[k];const flow=S.flow||mobileFlow(S);
+  const S=SECTIONS[k];const flow=applyFeedbackFlow(k,S.flow||mobileFlow(S));
   const slot=slotMin(k);
   const bar=flow.map((f,i)=>{const w=f.post?Math.max(slot-PRESENT_MIN,2):f.m;const op=.55+.45*(i/flow.length);return `<div class="${f.post?'post':''}" style="flex:${w};background:color-mix(in srgb,var(--accent) ${Math.round(op*100)}%,var(--accent2))" onclick="document.getElementById('st-${i}').scrollIntoView({behavior:'smooth',block:'center'})" title="${esc(f.title)}">${f.post?'+'+remainTxt(k):f.m>=1?f.m+"'":''}</div>`}).join('');
   const saved=teacherState(k);
@@ -822,13 +886,15 @@ function viewSection(sub,k){
       <div class="client rv">Cliente: <b style="color:var(--text)">${esc(S.client)}</b></div>
       <p class="lead rv" style="margin-top:14px">${esc(S.tagline)}</p>
       <div class="kpis rv"><div class="kpi"><b>${sc.rows.length}</b><span>grupos</span></div><div class="kpi"><b>${PRESENT_MIN} min</b><span>presentación</span></div><div class="kpi"><b>${esc(sc.rows[0].dur)}</b><span>bloque por grupo</span></div>${days.map(d=>`<div class="kpi"><b style="font-size:15px">${d}</b><span>día de presentación</span></div>`).join('')}</div>
-      <div class="chiprow rv" style="margin-top:20px"><a class="btn pri" href="#horario">🗓 Ver mi horario</a><a class="btn" href="#flujo">▶ Flujo de 10 min</a><label class="toggle" style="margin-left:6px" onclick="toggleTeacher(event)"><span class="sw"></span>Modo docente</label></div>
+      <div class="chiprow rv" style="margin-top:20px"><a class="btn pri" href="#horario">🗓 Ver mi horario</a><a class="btn" href="#flujo">▶ Flujo de 10 min</a>${hasFeedback(k)?'<a class="btn" href="#feedback">📣 Recomendaciones del cliente</a>':''}<label class="toggle" style="margin-left:6px" onclick="toggleTeacher(event)"><span class="sw"></span>Modo docente</label></div>
     </div>
     <div class="viz rv">${art(S.art,true)}</div>
   </section>
   <div class="tabs"><div class="in">
-    <a href="#problema">01 · Problemática</a><a href="#horario">02 · Horario</a><a href="#entrega">03 · Entrega AVA</a><a href="#flujo">04 · Flujo de presentación</a><a href="#rubrica">05 · Rúbrica</a><a href="#checklist">06 · Checklist final</a>
+    ${hasFeedback(k)?'<a href="#feedback">00 · Recomendaciones</a>':''}<a href="#problema">01 · Problemática</a><a href="#horario">02 · Horario</a><a href="#entrega">03 · Entrega AVA</a><a href="#flujo">04 · Flujo de presentación</a><a href="#rubrica">05 · Rúbrica</a><a href="#checklist">06 · Checklist final</a>
   </div></div>
+
+  ${hasFeedback(k)?`<section class="blk" id="feedback"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">00</span>Retroalimentación AquaChile y Southbound</div><h2>Recomendaciones del cliente para mañana</h2><p>Lo que pidieron los clientes después de las presentaciones de esta semana. Léelo con todo tu equipo antes de presentar.</p></div></div>${feedbackBlock(k)}</section>`:''}
 
   <section class="blk" id="problema"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">01</span>Contexto</div><h2>La problemática del cliente</h2><p>Tu presentación debe empezar por aquí: el cliente compra soluciones a sus problemas, no tecnología.</p></div></div>
     <div class="prob">${S.problem.map(p=>`<div class="card rv"><h4><span style="font-size:20px">${p[0]}</span>${esc(p[1])}</h4><p>${esc(p[2])}</p></div>`).join('')}</div>
@@ -853,8 +919,11 @@ function viewSection(sub,k){
     ${rubricBlock(k)}
   </section>
 
-  <section class="blk" id="checklist"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">06</span>Antes de entrar</div><h2>Checklist del equipo</h2><p>Revísalo el día anterior y 15 minutos antes de tu bloque.</p></div></div>
-    <div class="grid g2">${preChecklist(k).map((g)=>`<div class="card rv"><h4 style="margin-bottom:10px">${g[0]}</h4>${g[1].map((c,j)=>`<label style="display:flex;gap:10px;padding:5px 0;font-size:14px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent);margin-top:4px"> ${esc(c)}</label>`).join('')}</div>`).join('')}</div>
+  <section class="blk" id="checklist"><div class="blk-h rv"><div><div class="eyebrow"><span class="num">06</span>Antes de entrar</div><h2>Checklist del equipo</h2><p>Revísalo el día anterior y ${hasFeedback(k)?'antes de la revisión previa del docente':'15 minutos antes de tu bloque'}.</p></div></div>
+    <div class="grid g2">${[...preChecklist(k),...(hasFeedback(k)?[
+      ['👔 Presentación personal',['Vestimenta formal o semiformal, ordenada y sin gorro.','Cámara encendida, fondo ordenado y buena luz.','Lenguaje profesional: nada de «esto es simple», «no tuvimos tiempo» ni «esto no cambió mucho».','Si no sé algo, lo reconozco y explico cómo lo abordaría (no invento).']],
+      ['🎬 Demo y conexión',['Video de la demo grabado, narrado y probado (audio y calidad) en el equipo que comparte pantalla.','No se muestra login ni registro: sesión iniciada y datos de prueba cargados.','PPT breve (opcional) lista y sin texto para leer.','Internet, micrófono, cámara y Teams probados'+(k==='FS'?'.':'; emulador o teléfono y microservicios corriendo.')]]
+    ]:[])].map((g)=>`<div class="card rv"><h4 style="margin-bottom:10px">${g[0]}</h4>${g[1].map((c,j)=>`<label style="display:flex;gap:10px;padding:5px 0;font-size:14px;cursor:pointer"><input type="checkbox" style="accent-color:var(--accent);margin-top:4px"> ${esc(c)}</label>`).join('')}</div>`).join('')}</div>
   </section>`;
 }
 
@@ -869,7 +938,7 @@ function preChecklist(k){
     ['🌐 Aplicación',['Frontend y backend desplegados (o locales funcionando, con justificación).','Usuarios internos de prueba (JWT) listos.','Ofertas de ejemplo publicadas y CV ficticio para postular.','Función de IA probada con datos ficticios.']],
     ['🧪 Evidencias',['Swagger operativo.','Reportes de cobertura ≥ 85% frontend y backend.','Manual de usuario y documento técnico listos.','Pruebas listas para ejecutar en vivo.']],
     ['🐙 Repositorio y AVA',['GitHub público con commits de cada integrante.','Enlace del repositorio entregado en AVA.','Sin secretos ni claves en el repositorio.','Video bonus (opcional) ≤ 5 min y ≤ 50 MB entregado.']],
-    ['🎤 Equipo',['Guion de 10 minutos ensayado con cronómetro.','Partes repartidas: todos intervienen en igual medida.','Cada integrante puede explicar su aporte con lenguaje técnico.','Llegar 15 minutos antes del bloque.']]
+    ['🎤 Equipo',['Guion de 10 minutos ensayado con cronómetro.','Partes repartidas: todos intervienen en igual medida.','Cada integrante puede explicar su aporte con lenguaje técnico.','Llegar con anticipación para la revisión previa del docente.']]
   ];
 }
 
